@@ -4,6 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { Check, FlaskConical, Layers } from 'lucide-react'
 import { Button3D } from '../ui/Button3D'
 import { DeviceFrame } from '../ui/DeviceFrame'
+import { PremiumGlassBanner } from '../ui/PremiumGlassBanner'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { StatusPill } from '../ui/StatusPill'
@@ -25,24 +26,23 @@ function AwsScreen() {
     <div className="absolute inset-0 flex flex-col bg-[#0a0d12] text-left">
       <ScreenLabel>Interface preview</ScreenLabel>
       <div className="flex items-center justify-between border-b border-white/[0.06] px-4 py-2.5">
-        <span className="font-display text-[11px] font-semibold text-pearl">AWS Builder Group</span>
+        <span className="font-display text-[11px] font-semibold text-pearl">Student Builder Group</span>
         <div className="hidden gap-3 text-[8px] uppercase tracking-[0.18em] text-platinum/50 sm:flex">
-          <span>Home</span>
-          <span className="text-ice">Events</span>
-          <span>Members</span>
-          <span>Sponsors</span>
+          <span className="text-ice">Community</span>
+          <span>Learning</span>
+          <span>Events</span>
         </div>
         <span className="rounded-full bg-ice/15 px-2.5 py-1 text-[8px] uppercase tracking-wider text-ice">
-          Join
+          Explore
         </span>
       </div>
       <div className="grid flex-1 grid-cols-1 gap-3 p-4 sm:grid-cols-3">
         <div className="sm:col-span-2 space-y-2">
           <div className="rounded-lg border border-white/[0.07] bg-[linear-gradient(120deg,rgba(119,191,255,0.14),transparent)] p-3">
-            <div className="font-display text-[10px] text-pearl">Next Community Event</div>
+            <div className="font-display text-[10px] text-pearl">Don’t just learn the future. Build it.</div>
             <div className="mt-1 h-2 w-2/3 rounded-full bg-white/10" />
             <div className="mt-2 flex gap-1.5">
-              <span className="rounded-full bg-ice/20 px-2 py-0.5 text-[7px] text-ice">130+ attending</span>
+              <span className="rounded-full bg-ice/20 px-2 py-0.5 text-[7px] text-ice">Cloud learning</span>
               <span className="rounded-full bg-white/5 px-2 py-0.5 text-[7px] text-platinum/60">
                 Cloud
               </span>
@@ -59,15 +59,12 @@ function AwsScreen() {
         </div>
         <div className="space-y-2">
           <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-            <div className="text-[8px] uppercase tracking-wider text-platinum/50">Members</div>
-            <div className="mt-2 grid grid-cols-4 gap-1.5">
-              {Array.from({ length: 8 }).map((_, i) => (
-                <span key={i} className="h-4 w-4 rounded-full bg-white/10" />
-              ))}
-            </div>
+            <div className="text-[8px] uppercase tracking-wider text-platinum/50">Builder stories</div>
+            <div className="mt-2 h-1.5 w-4/5 rounded-full bg-white/10" />
+            <div className="mt-1.5 h-1.5 w-3/5 rounded-full bg-white/[0.06]" />
           </div>
           <div className="rounded-lg border border-white/[0.06] bg-white/[0.02] p-2.5">
-            <div className="text-[8px] uppercase tracking-wider text-platinum/50">Sponsors</div>
+            <div className="text-[8px] uppercase tracking-wider text-platinum/50">Student suggestions</div>
             <div className="mt-2 space-y-1.5">
               <div className="h-2 w-full rounded-full bg-white/[0.08]" />
               <div className="h-2 w-2/3 rounded-full bg-white/[0.06]" />
@@ -79,7 +76,7 @@ function AwsScreen() {
   )
 }
 
-const tools = ['Passport Photo', 'Biodata Maker', 'Invitation Card', 'Joint Photo', 'Documents', 'More']
+const tools = ['Passport Photo', 'Photo & Print', 'Marriage Biodata', 'Invitation Cards', 'PDF & Images', 'Public Services']
 
 function FormshalaScreen() {
   return (
@@ -170,13 +167,35 @@ function ScreenFor({ id }: { id: string }) {
   return <KrishakScreen />
 }
 
+/** Real, verified website screenshot when available — otherwise the designed preview. */
+function DeviceScreen({ project, kind }: { project: Project; kind: 'browser' | 'phone' }) {
+  const shot = kind === 'phone' ? project.gallery[1] ?? project.gallery[0] : project.gallery[0]
+  if (shot) {
+    return (
+      <div className="absolute inset-0 overflow-hidden bg-ink-800">
+        <img
+          src={shot}
+          alt={`${project.title} — live website screenshot`}
+          loading="lazy"
+          decoding="async"
+          className="h-full w-full object-cover object-top"
+        />
+        <span className="absolute right-3 top-3 z-10 rounded-full border border-white/15 bg-black/55 px-2.5 py-1 font-mono text-[8px] uppercase tracking-[0.2em] text-pearl/80 backdrop-blur">
+          Live website
+        </span>
+      </div>
+    )
+  }
+  return <ScreenFor id={project.id} />
+}
+
 /* ---------------- featured project block ---------------- */
 function ProjectBlock({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const flip = index % 2 === 1
   const dir = flip ? -1 : 1
-  const isBrowser = project.id === 'aws-builder-group'
+  const isBrowser = project.id === 'aws-builder-group' || project.id === 'formshala'
 
   const { scrollYProgress } = useScroll({
     target: ref,
@@ -221,7 +240,7 @@ function ProjectBlock({ project, index }: { project: Project; index: number }) {
         </ul>
 
         <div className="mt-8 flex flex-wrap gap-3">
-          <Button3D to={`/work/${project.id}`}>View Case Study</Button3D>
+          <Button3D to={`/work/${project.id}`}>Explore Case Study</Button3D>
           {links.map((l) => (
             <Button3D key={l.label} href={l.url} variant="ghost">
               {l.label}
@@ -246,7 +265,7 @@ function ProjectBlock({ project, index }: { project: Project; index: number }) {
             accent={project.accent}
             url={`${project.id.replace(/-/g, '')}.preview`}
           >
-            <ScreenFor id={project.id} />
+            <DeviceScreen project={project} kind={isBrowser ? 'browser' : 'phone'} />
           </DeviceFrame>
         </motion.div>
       </div>
@@ -258,25 +277,31 @@ function ProjectBlock({ project, index }: { project: Project; index: number }) {
 function LabCard({ project, i }: { project: Project; i: number }) {
   return (
     <Reveal variant="fade" delay={i * 0.05}>
-      <Link
-        to={`/work/${project.id}`}
-        className="group relative flex h-full flex-col justify-between overflow-hidden rounded-3xl glass edge-light p-6 transition-transform duration-500 hover:-translate-y-1"
+      <PremiumGlassBanner
+        as="article"
+        className="h-full"
+        surfaceClassName="h-full"
+        accent={project.accent}
       >
-        <span className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
-        <div className="flex items-start justify-between">
-          <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-ice">
-            <Layers className="h-5 w-5" />
-          </span>
-          <StatusPill status={project.status} />
-        </div>
-        <div className="mt-10">
-          <h4 className="font-display text-xl font-semibold text-pearl">{project.title}</h4>
-          <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-platinum/45">
-            {project.category}
+        <Link
+          to={`/work/${project.id}`}
+          className="group flex h-full flex-col justify-between p-6 transition-transform duration-500 hover:-translate-y-1"
+        >
+          <div className="flex items-start justify-between">
+            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-ice">
+              <Layers className="h-5 w-5" />
+            </span>
+            <StatusPill status={project.status} />
           </div>
-          <p className="mt-3 text-sm leading-relaxed text-platinum/60">{project.summary}</p>
-        </div>
-      </Link>
+          <div className="mt-10">
+            <h4 className="font-display text-xl font-semibold text-pearl">{project.title}</h4>
+            <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-platinum/45">
+              {project.category}
+            </div>
+            <p className="mt-3 text-sm leading-relaxed text-platinum/60">{project.summary}</p>
+          </div>
+        </Link>
+      </PremiumGlassBanner>
     </Reveal>
   )
 }
@@ -303,8 +328,8 @@ export function Projects() {
           <SectionHeading
             index="13"
             eyebrow="The Innovation Lab"
-            title="Experiments & Concepts."
-            description="Earlier-stage ideas, prototypes and concepts — each honestly labelled by how far it has come."
+            title="Beyond the Ordinary."
+            description="Experiments and product concepts spanning agriculture, computer vision, safety, digital services and the creator economy."
           />
           <div className="mt-14 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {labProjects.map((project, i) => (

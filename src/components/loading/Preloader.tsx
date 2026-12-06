@@ -7,7 +7,7 @@ import { SceneCanvas } from '../three/SceneCanvas'
 import { StudioEnvironment } from '../three/StudioEnvironment'
 import { pad } from '../../lib/utils'
 
-const PHASES = ['Initializing creativity.', 'Building the experience.', 'Welcome to my world.']
+const PHASES = ['Building Beyond Boundaries.', 'Curiosity. Creativity. Code.', 'Welcome to my world.']
 
 /* particles that converge toward the monogram centre */
 function ConvergingParticles({ progress }: { progress: number }) {
@@ -70,10 +70,10 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
   const [phase, setPhase] = useState(0)
   const done = useRef(false)
 
-  // drive a fast, elegant ~2.6s intro
+  // Keep the full intro under two seconds, including its exit transition.
   useEffect(() => {
     const start = performance.now()
-    const duration = 2600
+    const duration = 1200
     let raf = 0
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration)
@@ -87,7 +87,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
       } else if (!done.current) {
         done.current = true
         setExiting(true)
-        setTimeout(onComplete, 900)
+        setTimeout(onComplete, 450)
       }
     }
     raf = requestAnimationFrame(tick)
@@ -101,7 +101,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
     if (done.current) return
     done.current = true
     setExiting(true)
-    setTimeout(onComplete, 500)
+    setTimeout(onComplete, 300)
   }
 
   return (
@@ -109,7 +109,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
       className="fixed inset-0 z-[100] flex items-center justify-center overflow-hidden bg-obsidian"
       initial={{ opacity: 1 }}
       animate={exiting ? { y: '-100%' } : { y: 0 }}
-      transition={{ duration: 0.9, ease: [0.76, 0, 0.24, 1] }}
+      transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
     >
       {/* 3D monogram stage */}
       <div className="absolute inset-0">
@@ -133,18 +133,22 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
       {/* radial vignette */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(60%_50%_at_50%_50%,transparent_0%,rgba(5,6,8,0.72)_100%)]" />
 
-      {/* name mask reveal */}
-      <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
-        <div className="overflow-hidden">
+      {/* responsive metallic name reveal */}
+      <div className="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
+        <motion.div
+          initial={{ clipPath: 'inset(0 100% 0 0)' }}
+          animate={{ clipPath: showName ? 'inset(0 0% 0 0)' : 'inset(0 100% 0 0)' }}
+          transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
+          className="max-w-full overflow-visible"
+        >
           <motion.h1
-            className="metal-text font-display text-[clamp(2.4rem,11vw,9rem)] font-semibold leading-none tracking-tightest"
-            initial={{ y: '110%' }}
-            animate={{ y: showName ? '0%' : '110%' }}
-            transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
+            data-text="ABHISHEK JHA"
+            data-revealed={showName}
+            className="nameplate-metal relative w-fit max-w-full whitespace-nowrap text-center font-serif text-[clamp(1.9rem,10.2vw,8.5rem)] font-semibold italic leading-[1.12] tracking-[0.015em]"
           >
             ABHISHEK JHA
           </motion.h1>
-        </div>
+        </motion.div>
       </div>
 
       {/* bottom HUD */}

@@ -2,7 +2,7 @@ import { useParams, Link } from 'react-router-dom'
 import { motion, useReducedMotion } from 'motion/react'
 import { ArrowLeft } from 'lucide-react'
 import { Button3D } from '../components/ui/Button3D'
-import { GlassPanel } from '../components/ui/GlassPanel'
+import { PremiumGlassBanner } from '../components/ui/PremiumGlassBanner'
 import { MonogramMark } from '../components/ui/MonogramMark'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -258,7 +258,7 @@ export function DoorExperience() {
 
         {/* CTA */}
         <section className="mt-24">
-          <GlassPanel strong className="relative overflow-hidden p-8 sm:p-12">
+          <PremiumGlassBanner className="overflow-hidden" surfaceClassName="p-8 sm:p-12">
             <div
               aria-hidden
               className="pointer-events-none absolute -right-24 -top-24 h-64 w-64 rounded-full blur-3xl"
@@ -283,7 +283,7 @@ export function DoorExperience() {
                 </Button3D>
               </div>
             </div>
-          </GlassPanel>
+          </PremiumGlassBanner>
         </section>
       </div>
     </div>

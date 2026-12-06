@@ -92,12 +92,8 @@ function InteractiveDoor({ door, index, onSelect }: DoorProps) {
       onPointerOver={(e) => {
         e.stopPropagation()
         setHovered(true)
-        document.body.style.cursor = 'pointer'
       }}
-      onPointerOut={() => {
-        setHovered(false)
-        document.body.style.cursor = ''
-      }}
+      onPointerOut={() => setHovered(false)}
       onClick={(e) => {
         e.stopPropagation()
         onSelect(door.id)
@@ -154,16 +150,6 @@ function InteractiveDoor({ door, index, onSelect }: DoorProps) {
 }
 
 export function DoorsScene({ onSelect }: { onSelect: (id: string) => void }) {
-  const rig = useRef<THREE.Group>(null)
-
-  useFrame((state) => {
-    if (rig.current) {
-      // subtle dolly driven by pointer x for corridor feel
-      rig.current.position.x = lerp(rig.current.position.x, state.pointer.x * 1.1, 0.04)
-      rig.current.rotation.y = lerp(rig.current.rotation.y, state.pointer.x * -0.05, 0.04)
-    }
-  })
-
   return (
     <>
       <color attach="background" args={['#070809']} />
@@ -171,7 +157,7 @@ export function DoorsScene({ onSelect }: { onSelect: (id: string) => void }) {
       <StudioEnvironment intensity={0.85} />
       <ambientLight intensity={0.35} />
 
-      <group ref={rig} position={[0, -1.4, 0]}>
+      <group position={[0, -1.4, 0]}>
         {doors.map((door, i) => (
           <InteractiveDoor key={door.id} door={door} index={i} onSelect={onSelect} />
         ))}

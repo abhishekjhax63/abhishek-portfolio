@@ -3,10 +3,10 @@ import { AnimatePresence } from 'motion/react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
-import { CustomCursor } from './components/layout/CustomCursor'
 import { ScrollProgress } from './components/layout/ScrollProgress'
 import { PageTransition } from './components/layout/PageTransition'
 import { Preloader } from './components/loading/Preloader'
+import { AmbientBackground } from './components/three/AmbientBackground'
 import { useLenis, scrollToTop } from './lib/useLenis'
 import { Home } from './pages/Home'
 
@@ -39,53 +39,55 @@ export default function App() {
 
   return (
     <div className="relative min-h-screen bg-obsidian text-pearl">
+      <AmbientBackground />
       <ScrollProgress />
-      <CustomCursor />
 
       {!introDone && <Preloader onComplete={finishIntro} />}
 
-      <Navbar />
+      <div className="relative z-10">
+        <Navbar />
 
-      <AnimatePresence mode="wait">
-        <Suspense fallback={null}>
-          <Routes location={location} key={location.pathname}>
-            <Route
-              path="/"
-              element={
-                <PageTransition>
-                  <Home />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="/work/:projectId"
-              element={
-                <PageTransition>
-                  <CaseStudy />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="/door/:doorId"
-              element={
-                <PageTransition>
-                  <DoorExperience />
-                </PageTransition>
-              }
-            />
-            <Route
-              path="*"
-              element={
-                <PageTransition>
-                  <NotFound />
-                </PageTransition>
-              }
-            />
-          </Routes>
-        </Suspense>
-      </AnimatePresence>
+        <AnimatePresence mode="wait">
+          <Suspense fallback={null}>
+            <Routes location={location} key={location.pathname}>
+              <Route
+                path="/"
+                element={
+                  <PageTransition>
+                    <Home introReady={introDone} />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/work/:projectId"
+                element={
+                  <PageTransition>
+                    <CaseStudy />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="/door/:doorId"
+                element={
+                  <PageTransition>
+                    <DoorExperience />
+                  </PageTransition>
+                }
+              />
+              <Route
+                path="*"
+                element={
+                  <PageTransition>
+                    <NotFound />
+                  </PageTransition>
+                }
+              />
+            </Routes>
+          </Suspense>
+        </AnimatePresence>
 
-      <Footer />
+        <Footer />
+      </div>
     </div>
   )
 }

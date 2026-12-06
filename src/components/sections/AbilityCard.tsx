@@ -1,7 +1,7 @@
-import { useRef, useState } from 'react'
-import type { KeyboardEvent as ReactKeyboardEvent, PointerEvent as ReactPointerEvent } from 'react'
+import { useState } from 'react'
+import type { KeyboardEvent as ReactKeyboardEvent } from 'react'
 import { motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react'
-import { Move, RotateCw } from 'lucide-react'
+import { RotateCw } from 'lucide-react'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { SmartImage } from '../ui/SmartImage'
@@ -20,22 +20,13 @@ const CAPABILITIES = [
   'Event Management',
 ]
 
-const DRAG_THRESHOLD = 70
-const TAP_SLOP = 8
-
 /**
  * §14 — The Ability Card
- * A premium 3D floating glass identity card. Tilt/rotate by dragging,
- * flip front↔back by tap, drag past the threshold, or the Flip button.
+ * A premium 3D floating glass identity card with an accessible flip interaction.
  */
 export function AbilityCard() {
   const reduced = useReducedMotion()
   const [flipped, setFlipped] = useState(false)
-
-  const draggingRef = useRef(false)
-  const startRef = useRef({ x: 0, y: 0 })
-  const movedRef = useRef(0)
-  const suppressClickRef = useRef(false)
 
   const rotateY = useMotionValue(0)
   const rotateX = useMotionValue(0)
@@ -52,46 +43,7 @@ export function AbilityCard() {
     flipTo(!flipped)
   }
 
-  function onPointerDown(e: ReactPointerEvent<HTMLDivElement>) {
-    draggingRef.current = true
-    startRef.current = { x: e.clientX, y: e.clientY }
-    movedRef.current = 0
-    e.currentTarget.setPointerCapture?.(e.pointerId)
-  }
-
-  function onPointerMove(e: ReactPointerEvent<HTMLDivElement>) {
-    if (!draggingRef.current) return
-    const dx = e.clientX - startRef.current.x
-    const dy = e.clientY - startRef.current.y
-    const distance = Math.hypot(dx, dy)
-    if (distance > movedRef.current) movedRef.current = distance
-    const base = flipped ? 180 : 0
-    rotateY.set(base + dx * 0.5)
-    rotateX.set(Math.max(-16, Math.min(16, -dy * 0.35)))
-  }
-
-  function endDrag(e: ReactPointerEvent<HTMLDivElement>) {
-    if (!draggingRef.current) return
-    draggingRef.current = false
-    const el = e.currentTarget
-    if (el.hasPointerCapture?.(e.pointerId)) el.releasePointerCapture(e.pointerId)
-
-    const dragged = movedRef.current > TAP_SLOP
-    suppressClickRef.current = dragged
-
-    if (movedRef.current > DRAG_THRESHOLD) {
-      flipTo(!flipped)
-    } else {
-      rotateY.set(flipped ? 180 : 0)
-      rotateX.set(0)
-    }
-  }
-
   function onClick() {
-    if (suppressClickRef.current) {
-      suppressClickRef.current = false
-      return
-    }
     toggleFlip()
   }
 
@@ -109,7 +61,7 @@ export function AbilityCard() {
           index="14"
           eyebrow="Identity"
           title="The Ability Card"
-          description="A premium, floating identity card. Tap to flip it over, or drag to rotate it in space — every capability, held in one crafted surface."
+          description="A premium, floating identity card. Flip it to explore the capabilities and interests that shape my work."
           align="center"
         />
 
@@ -124,16 +76,11 @@ export function AbilityCard() {
                     ? 'Ability card, reverse side shown. Activate to flip to the front.'
                     : 'Ability card, front side shown. Activate to flip to the reverse.'
                 }
-                onPointerDown={onPointerDown}
-                onPointerMove={onPointerMove}
-                onPointerUp={endDrag}
-                onPointerCancel={endDrag}
                 onClick={onClick}
                 onKeyDown={onKeyDown}
                 style={{ rotateX: sRotX, rotateY: sRotY, transformStyle: 'preserve-3d' }}
                 className={cn(
-                  'preserve-3d relative aspect-[3/4] w-full cursor-grab touch-pan-y select-none rounded-[26px] outline-none',
-                  'active:cursor-grabbing',
+                  'preserve-3d relative aspect-[3/4] w-full select-none rounded-[26px] outline-none',
                   'focus-visible:ring-2 focus-visible:ring-ice/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian',
                 )}
               >
@@ -229,8 +176,8 @@ export function AbilityCard() {
           </Reveal>
 
           <p className="mt-8 flex items-center gap-2 text-[11px] uppercase tracking-[0.28em] text-platinum/55">
-            <Move className="h-3.5 w-3.5" aria-hidden />
-            Drag to rotate · Tap to flip
+            <RotateCw className="h-3.5 w-3.5" aria-hidden />
+            Flip to explore capabilities
           </p>
 
           <button

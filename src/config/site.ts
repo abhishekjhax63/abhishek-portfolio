@@ -44,6 +44,12 @@ export interface Project {
   gallery: string[]
   accent: 'ice' | 'gold' | 'platinum'
   links: ProjectLink[]
+  role?: string
+  problem?: string
+  solution?: string
+  future?: string
+  experience?: string
+  journeyNote?: string
 }
 
 export interface GalleryItem {
@@ -72,114 +78,274 @@ export interface TimelineEntry {
 
 export const site = {
   name: 'Abhishek Jha',
+  professionalName: 'Abhishek Kumar',
   shortName: 'Abhishek',
   monogram: { letter1: 'A', letter2: 'J' },
   location: 'Patna, Bihar, India',
-  education: 'B.Tech Computer Science & Engineering — Amity University Patna',
-  primaryHeadline: "I Don't Just Build Websites. I Build Experiences.",
-  secondaryHeadline: 'Designing the future. Building solutions. Connecting communities.',
+  education: 'B.Tech in Computer Science and Engineering (Core) — First Year, Amity University Patna',
+  primaryHeadline: "I don't just build websites. I build digital experiences that solve real problems.",
+  heroHeadline: 'Building Ideas Into Digital Reality.',
+  secondaryHeadline: 'Curiosity. Creativity. Code.',
   brandStatement:
-    "I'm Abhishek, a Computer Science undergraduate passionate about building digital products, designing meaningful experiences, exploring AI and cloud technologies, and creating opportunities through technology and communities.",
-  statusLine: 'Open to meaningful collaborations.',
+    "I'm a Computer Science Engineering student at Amity University Patna, passionate about building technology-driven products that combine creativity, intelligent engineering and meaningful real-world impact.",
+  statusLine: 'Open to collaborations, internships, hackathons & startup projects.',
   identities: [
     'Creative Developer',
     'UI/UX Designer',
-    'AI & Cloud Enthusiast',
-    'Digital Entrepreneur',
     'Product Builder',
-    'Technology Community Leader',
-    'Campus Ambassador',
-    'Technical Event Organizer',
+    'AI & Cloud Enthusiast',
+    'Computer Science Student',
   ],
-  /** Animated professional titles used in the hero */
   animatedTitles: [
     'CREATIVE DEVELOPER',
     'UI/UX DESIGNER',
+    'PRODUCT BUILDER',
     'AI & CLOUD ENTHUSIAST',
-    'DIGITAL ENTREPRENEUR',
-    'COMMUNITY BUILDER',
+    'COMPUTER SCIENCE STUDENT',
   ],
-  /** Real photograph of Abhishek. Empty => designed monogram fallback (never a broken image). */
-  portrait: '',
+  /** Real profile portrait, verified against the image supplied with the brief. */
+  portrait: '/abhishek-jha.jpg',
   portraitAlt: 'Portrait of Abhishek Jha',
   contact: {
-    email: '',
+    email: 'netabhishek896@gmail.com',
     phone: '',
     location: 'Patna, Bihar, India',
-    /** Used as the fallback mailto when no backend is configured */
     preferredContactMethod: 'email' as 'email' | 'phone' | 'none',
   },
   socials: [
     { id: 'github', label: 'GitHub', url: 'https://github.com/abhishekjhax63', handle: '@abhishekjhax63' },
-    { id: 'linkedin', label: 'LinkedIn', url: '', handle: '' },
+    {
+      id: 'linkedin',
+      label: 'LinkedIn',
+      url: 'https://www.linkedin.com/in/abhishek-kumar-b8102b440',
+      handle: 'abhishek-kumar-b8102b440',
+    },
     { id: 'instagram', label: 'Instagram', url: '', handle: '' },
-    { id: 'email', label: 'Email', url: '', handle: '' },
+    { id: 'email', label: 'Email', url: 'mailto:netabhishek896@gmail.com', handle: 'netabhishek896@gmail.com' },
   ] as SocialLink[],
+  githubUsername: 'abhishekjhax63',
+  about: [
+    "I'm Abhishek Jha, a first-year Computer Science and Engineering student at Amity University Patna with a strong interest in technology, design and entrepreneurship.",
+    'I enjoy transforming ideas into practical digital products, combining modern web development, user experience design, artificial intelligence and cloud technologies.',
+    'My work ranges from building online utility platforms and community websites to exploring intelligent solutions for agriculture, healthcare, public safety and digital accessibility.',
+    'I believe technology should not only look impressive but also solve meaningful problems. I’m constantly learning, experimenting and challenging myself to build better products.',
+    'My long-term goal is to develop scalable technology solutions and contribute to innovative startups and impactful engineering projects.',
+  ],
+  educationCard: {
+    university: 'Amity University Patna',
+    degree: 'Bachelor of Technology',
+    specialization: 'Computer Science and Engineering (Core)',
+    level: 'First Year',
+    description:
+      'Currently pursuing Computer Science and Engineering while actively exploring practical software development, innovative product ideas and technology-driven problem-solving beyond the classroom.',
+    interests: [
+      'Software Engineering',
+      'Programming',
+      'Artificial Intelligence',
+      'Cloud Computing',
+      'Computer Networks',
+      'Web Technologies',
+      'Entrepreneurship',
+    ],
+  },
+  vision:
+    'My vision is to build technology that creates meaningful impact. I want to combine artificial intelligence, cloud computing and thoughtful product design to develop solutions that are accessible, scalable and genuinely useful. I’m particularly interested in solving real-world challenges through innovative digital products and contributing to the next generation of technology-driven businesses.',
+  visionFocus: [
+    'Artificial Intelligence',
+    'Cloud Computing',
+    'Digital Accessibility',
+    'Startup Innovation',
+    'Scalable Products',
+    'Technology for Social Impact',
+  ],
+  collaborationOptions: [
+    'Website Development',
+    'UI/UX Design',
+    'Product Prototyping',
+    'AI-powered Applications',
+    'Startup Projects',
+    'Cloud-based Solutions',
+    'Hackathons',
+    'Technical Communities',
+  ],
   seo: {
     siteUrl: 'https://abhishekjha.dev',
     ogImage: '/og-cover.svg',
   },
 } as const
 
+export const skillGroups = [
+  {
+    id: 'web',
+    title: 'Programming & Web',
+    description: 'Core programming and browser-based product building.',
+    skills: [
+      { name: 'C Programming', stage: 'Learning', detail: 'Building programming fundamentals with C.' },
+      { name: 'HTML5', stage: 'Building', detail: 'Structuring semantic, accessible web pages.' },
+      { name: 'CSS3', stage: 'Building', detail: 'Creating responsive layouts and visual systems.' },
+      { name: 'JavaScript', stage: 'Building', detail: 'Adding interaction and application behavior.' },
+      { name: 'Responsive Web Design', stage: 'Building', detail: 'Designing interfaces for mobile through desktop.' },
+      { name: 'Frontend Development', stage: 'Building', detail: 'Turning product ideas into usable web experiences.' },
+      { name: 'API Integration', stage: 'Exploring', detail: 'Connecting interfaces with external services.' },
+    ],
+  },
+  {
+    id: 'design',
+    title: 'UI/UX & Product Design',
+    description: 'Interaction, usability and thoughtful product decisions.',
+    skills: [
+      { name: 'User Interface Design', stage: 'Building', detail: 'Creating clear visual hierarchies and components.' },
+      { name: 'User Experience Design', stage: 'Exploring', detail: 'Shaping understandable, task-focused workflows.' },
+      { name: 'Wireframing', stage: 'Building', detail: 'Mapping structure before visual polish.' },
+      { name: 'Interactive Prototyping', stage: 'Building', detail: 'Testing ideas through working interface concepts.' },
+      { name: 'Glassmorphism', stage: 'Exploring', detail: 'Using depth and translucency with restraint.' },
+      { name: 'Motion Design', stage: 'Exploring', detail: 'Using motion to clarify state and guide attention.' },
+      { name: 'Mobile-first Design', stage: 'Building', detail: 'Starting with small screens and touch use.' },
+      { name: 'Product Thinking', stage: 'Exploring', detail: 'Connecting user needs, constraints and outcomes.' },
+    ],
+  },
+  {
+    id: 'cloud',
+    title: 'Cloud & Backend',
+    description: 'Foundational cloud concepts and connected product systems.',
+    skills: [
+      { name: 'AWS Cloud Fundamentals', stage: 'Learning', detail: 'Exploring foundational AWS services and concepts.' },
+      { name: 'Cloud Computing Concepts', stage: 'Learning', detail: 'Learning how modern cloud systems are composed.' },
+      { name: 'Supabase', stage: 'Exploring', detail: 'Working with hosted data and application services.' },
+      { name: 'Database Integration', stage: 'Exploring', detail: 'Connecting product interfaces with persistent data.' },
+      { name: 'Authentication Systems', stage: 'Exploring', detail: 'Understanding account and access workflows.' },
+      { name: 'Git and GitHub', stage: 'Building', detail: 'Managing source code and collaborative workflows.' },
+      { name: 'Vercel', stage: 'Building', detail: 'Deploying and iterating on web applications.' },
+      { name: 'Web Hosting & Deployment', stage: 'Building', detail: 'Taking frontend projects from local builds to the web.' },
+    ],
+  },
+  {
+    id: 'emerging',
+    title: 'AI & Emerging Tech',
+    description: 'Areas currently being explored through product experiments.',
+    skills: [
+      { name: 'Artificial Intelligence', stage: 'Exploring', detail: 'Exploring practical AI product applications.' },
+      { name: 'Computer Vision Concepts', stage: 'Exploring', detail: 'Learning visual detection and counting workflows.' },
+      { name: 'AI-assisted Development', stage: 'Building', detail: 'Using AI tools to support implementation and iteration.' },
+      { name: 'Prompt Engineering', stage: 'Exploring', detail: 'Refining instructions for useful model outputs.' },
+      { name: 'Intelligent Automation', stage: 'Exploring', detail: 'Identifying repetitive tasks that software can simplify.' },
+      { name: 'AI-powered Product Development', stage: 'Exploring', detail: 'Prototyping product experiences that use AI responsibly.' },
+    ],
+  },
+  {
+    id: 'tools',
+    title: 'Development Tools',
+    description: 'Tools used to prototype, build and ship digital work.',
+    skills: [
+      { name: 'Trae IDE', stage: 'Building', detail: 'AI-assisted development environment.' },
+      { name: 'Visual Studio Code', stage: 'Building', detail: 'Editor for everyday programming and web development.' },
+      { name: 'Lovable', stage: 'Exploring', detail: 'Rapidly prototyping product interfaces.' },
+      { name: 'GitHub', stage: 'Building', detail: 'Source control, repositories and collaboration.' },
+      { name: 'Google AI Studio', stage: 'Exploring', detail: 'Experimenting with generative AI models and prompts.' },
+    ],
+  },
+] as const
+
+export const hackathonProfile = {
+  name: 'PromptWars Patna',
+  description:
+    'Participated with an agriculture-focused technology solution, exploring AI-assisted development and presenting the concept.',
+  result: 'Self-reported first-round result: rank 8, score 95%.',
+  sourceNote: 'Self-reported; not presented as a win or independently verified result.',
+}
+
+export const creatorMilestones = {
+  audienceReach: { value: '7M+', published: false },
+  earnings: { value: '$1,500+', published: false },
+}
+
 /* ============================================================
  *  PROJECTS
  * ============================================================ */
 export const projects: Project[] = [
   {
-    id: 'aws-builder-group',
-    title: 'AWS Builder Group',
-    subtitle: 'Amity Patna',
-    category: 'Community Platform / Web Development',
-    status: 'live',
-    featured: true,
-    summary:
-      'A digital platform designed to strengthen student technology communities, technical events, member engagement, and institutional networking.',
-    description:
-      'A digital platform designed to strengthen student technology communities, technical events, member engagement, and institutional networking. Built to grow participation and make community operations effortless.',
-    highlights: [
-      'Community website',
-      'Event management',
-      'Member engagement',
-      'Event galleries',
-      'Sponsorship applications',
-      'AWS Builder Center integration',
-      'Responsive design',
-    ],
-    tech: ['React', 'Responsive UI', 'Community Platform', 'Event System'],
-    gallery: [],
-    accent: 'ice',
-    links: [
-      // Add the live URL / repo here when available — hidden automatically while empty.
-      { label: 'Live Website', url: '' },
-      { label: 'GitHub', url: '' },
-    ],
-  },
-  {
     id: 'formshala',
-    title: 'Formshala',
-    subtitle: '',
-    category: 'Digital Product / Entrepreneurship',
+    title: 'FORMSHALA',
+    subtitle: 'Digital Utility Platform',
+    category: 'Digital Product / Product Development',
     status: 'live',
     featured: true,
     summary:
-      'A multi-utility digital platform designed to simplify everyday documentation, image processing, and online productivity tasks.',
+      'A multi-utility web platform for everyday document, photo, PDF and digital-service tasks, designed to make useful tools easier to find and finish.',
     description:
-      'A multi-utility digital platform designed to simplify everyday documentation, image processing, and online productivity tasks. Mobile-first tools that remove friction from routine paperwork.',
+      'Formshala brings common photo, print, document, PDF, creative and public-service workflows into one accessible digital workspace. Its public site emphasizes ready-to-use browser tools and explains where processing remains on-device or uses network services.',
     highlights: [
-      'Passport-size photo maker',
-      'Marriage biodata maker',
-      'Wedding invitation card maker',
-      'Joint photo maker',
-      'Documentation utilities',
-      'Mobile-friendly tools',
+      'Passport and ID photo preparation',
+      'Photo cropping and print layouts',
+      'Marriage biodata and invitation makers',
+      'PDF and image utilities',
+      'Creative and document tools',
+      'Government service links',
+      'Responsive workflows for everyday use',
     ],
-    tech: ['Web App', 'Image Processing', 'Document Tools', 'Mobile-first'],
-    gallery: [],
+    tech: ['Web Platform', 'Image Processing', 'Document Tools', 'Responsive UI'],
+    gallery: [
+      '/project-visuals/formshala/home-desktop.png',
+      '/project-visuals/formshala/home-mobile.png',
+    ],
     accent: 'gold',
     links: [
-      { label: 'Live Website', url: 'https://formshala.in' },
-      { label: 'GitHub', url: 'https://github.com/abhishekjhax63/formshala.git' },
+      { label: 'Visit Live Website', url: 'https://www.formshala.in/' },
+      { label: 'View Source Code', url: 'https://github.com/abhishekjhax63/formshala' },
     ],
+    role: 'Creator and Product Developer',
+    problem:
+      'Everyday photo, document and online-service tasks can require several tools and confusing workflows, especially for people who just need to get a practical job done.',
+    solution:
+      'Formshala groups commonly needed photo, print, document, PDF, creative and public-service tools in one searchable platform with clear, task-focused entry points.',
+    future:
+      'Continue improving accessibility, mobile workflows and the breadth of practical tools while keeping privacy and processing behavior clear to users.',
+    experience:
+      'The public site is organized around familiar task categories and clear entry points, with responsive layouts and visible notes about tool availability and privacy.',
+    journeyNote:
+      'Built as a practical product rather than a single-purpose demo, with an expanding set of everyday utility workflows.',
+  },
+  {
+    id: 'aws-builder-group',
+    title: 'AWS Builder Community',
+    subtitle: 'Amity University Patna',
+    category: 'Technology Community Platform',
+    status: 'live',
+    featured: true,
+    summary:
+      'A community-focused website for students exploring cloud computing, technical events, collaborative learning and hands-on innovation.',
+    description:
+      'A modern digital home for AWS-related student engagement at Amity University Patna. The deployed site features community storytelling, learning links, event and gallery areas, people profiles and a student suggestion box.',
+    highlights: [
+      'Community homepage and builder stories',
+      'AWS learning exploration links',
+      'Upcoming and past event sections',
+      'Community photo gallery',
+      'Student builder and leadership profiles',
+      'Student suggestion box',
+      'Responsive layouts',
+    ],
+    tech: ['React', 'TypeScript', 'Responsive UI', 'Community Platform'],
+    gallery: [
+      '/project-visuals/aws-community/home-desktop.png',
+      '/project-visuals/aws-community/home-mobile.png',
+    ],
+    accent: 'ice',
+    links: [
+      { label: 'Visit Live Website', url: 'https://aws-community-taupe.vercel.app/' },
+      { label: 'View Source Code', url: 'https://github.com/abhishekjhax63/aws-community' },
+    ],
+    role: 'Website Developer and UI/UX Designer',
+    problem:
+      'Students interested in cloud computing need a welcoming place to discover learning opportunities, community activities and ways to contribute.',
+    solution:
+      'The website presents the student builder community, its learning direction, visual event journal and suggestion channel in a single experience.',
+    future:
+      'Events, member records and other community features can grow as verified information is published. No unlisted or planned feature is presented as already live.',
+    experience:
+      'The live site uses a visual journal, community profiles and clear routes to learning, events and student suggestions.',
+    journeyNote:
+      'The work combines interface design and implementation for a deployed student community website.',
   },
   {
     id: 'krishak',
@@ -205,8 +371,16 @@ export const projects: Project[] = [
     gallery: [],
     accent: 'ice',
     links: [
-      { label: 'Project Link', url: '' },
+      { label: 'View Source Code', url: 'https://github.com/abhishekjhax63/krishak' },
+      { label: 'Open Prototype', url: 'https://krishak-one.vercel.app/' },
     ],
+    role: 'Product Builder',
+    problem:
+      'Farmers often need land, weather, crop, risk and market information in one place, with interfaces that account for local context and language.',
+    solution:
+      'Krishak explores a bilingual, offline-first agriculture PWA with field mapping, weather, crop-risk and mandi-information workflows. It remains a prototype, and demo data is labelled.',
+    future:
+      'Validate workflows with farmers and domain experts, strengthen data provenance and expand dependable regional coverage before presenting it as a production service.',
   },
 ]
 
@@ -217,27 +391,42 @@ export const labProjects: Project[] = [
   {
     id: 'sentinelx',
     title: 'SentinelX',
-    category: 'Security / Mobile',
+    category: 'Cybersecurity / Mobile Innovation',
     status: 'concept',
     featured: false,
-    summary: 'Smartphone anti-theft concept.',
-    description: 'A smartphone anti-theft concept exploring intelligent device recovery and protection flows.',
-    highlights: ['Anti-theft detection concepts', 'Recovery flow', 'Device protection'],
-    tech: ['Concept'],
+    summary: 'A smartphone security concept exploring theft signals, emergency alerts and device recovery.',
+    description:
+      'SentinelX explores how a phone could detect potential theft risks and support recovery through alerts, guardian connections and security-event workflows.',
+    highlights: [
+      'Risk-based threat detection concept',
+      'SIM removal alert flow',
+      'Emergency alarm concept',
+      'Guardian-device connectivity',
+      'Location recovery concepts',
+      'Security-event monitoring',
+    ],
+    tech: ['Mobile Security', 'Risk Signals', 'Concept'],
     gallery: [],
     accent: 'platinum',
-    links: [],
+    links: [{ label: 'View Source Code', url: 'https://github.com/abhishekjhax63/SENTINELX' }],
   },
   {
     id: 'visioncount',
     title: 'VisionCount AI',
-    category: 'Computer Vision',
+    category: 'Artificial Intelligence / Computer Vision',
     status: 'experimental',
     featured: false,
-    summary: 'Computer vision people counting.',
-    description: 'A computer-vision experiment for counting people using visual input.',
-    highlights: ['Vision pipeline', 'Counting logic', 'Experimental model'],
-    tech: ['Computer Vision'],
+    summary: 'An experiment exploring real-time people detection and occupancy analytics from camera input.',
+    description:
+      'VisionCount AI is an experimental computer-vision project concept for detecting people in a camera feed and translating movement into useful occupancy information.',
+    highlights: [
+      'Real-time people detection concept',
+      'Entry and exit tracking',
+      'Occupancy monitoring',
+      'Unique visitor counting',
+      'Analytics dashboard concept',
+    ],
+    tech: ['Computer Vision', 'Detection', 'Experimental'],
     gallery: [],
     accent: 'ice',
     links: [],
@@ -245,13 +434,20 @@ export const labProjects: Project[] = [
   {
     id: 'life-guard',
     title: 'Life Guard',
-    category: 'Health / Safety',
+    category: 'Healthcare / Public Safety',
     status: 'concept',
     featured: false,
-    summary: 'Accident detection and emergency response concept.',
-    description: 'An accident detection and emergency response concept focused on faster help during critical moments.',
-    highlights: ['Accident detection concept', 'Emergency response', 'Alerting flow'],
-    tech: ['Concept'],
+    summary: 'An emergency-response prototype concept for exploring accident alerts and location-based assistance.',
+    description:
+      'Life Guard explores an accident-detection workflow that could help someone request assistance quickly. It is a concept, not an operational emergency service.',
+    highlights: [
+      'Accident detection workflow concept',
+      'Emergency countdown',
+      'Relative notification flow',
+      'Nearby hospital discovery concept',
+      'Location-based emergency assistance',
+    ],
+    tech: ['Public Safety', 'Location Workflows', 'Concept'],
     gallery: [],
     accent: 'gold',
     links: [],
@@ -259,13 +455,20 @@ export const labProjects: Project[] = [
   {
     id: 'e-purohit',
     title: 'E-Purohit',
-    category: 'Platform / Services',
+    category: 'Digital Services',
     status: 'concept',
     featured: false,
-    summary: 'Digital religious services platform concept.',
-    description: 'A digital religious services platform concept connecting users with traditional service providers.',
-    highlights: ['Service discovery', 'Booking concept', 'Trust layer'],
-    tech: ['Platform Concept'],
+    summary: 'A digital service concept exploring simpler discovery and booking for traditional religious services.',
+    description:
+      'E-Purohit explores a platform that could connect people seeking puja services with acharyas through clearer service discovery and booking flows.',
+    highlights: [
+      'Puja booking concept',
+      'Acharya and Yajman interfaces',
+      'Service discovery',
+      'Panchang integration concept',
+      'Digital booking workflows',
+    ],
+    tech: ['Digital Services', 'Booking Workflows', 'Concept'],
     gallery: [],
     accent: 'platinum',
     links: [],
@@ -276,26 +479,18 @@ export const labProjects: Project[] = [
     category: 'Creator Economy',
     status: 'concept',
     featured: false,
-    summary: 'Creator marketplace concept.',
-    description: 'A creator marketplace concept for connecting creators with opportunities and buyers.',
-    highlights: ['Marketplace concept', 'Creator profiles', 'Discovery'],
-    tech: ['Platform Concept'],
+    summary: 'A creator marketplace concept connecting content creators with brands and clipping campaigns.',
+    description:
+      'Clipora explores creator onboarding, campaign discovery and transparent performance workflows for a creator economy marketplace.',
+    highlights: [
+      'Creator onboarding',
+      'Campaign discovery',
+      'Performance tracking concept',
+      'Reward and payout workflows',
+    ],
+    tech: ['Creator Economy', 'Marketplace', 'Concept'],
     gallery: [],
     accent: 'ice',
-    links: [],
-  },
-  {
-    id: 'medipal',
-    title: 'MEDIPAL',
-    category: 'Healthcare',
-    status: 'concept',
-    featured: false,
-    summary: 'Healthcare and blood donation platform concept.',
-    description: 'A healthcare and blood donation platform concept designed to connect donors and recipients.',
-    highlights: ['Blood donation concept', 'Healthcare access', 'Matching logic'],
-    tech: ['Platform Concept'],
-    gallery: [],
-    accent: 'gold',
     links: [],
   },
 ]
@@ -304,9 +499,9 @@ export const labProjects: Project[] = [
  *  LEADERSHIP
  * ============================================================ */
 export const leadership = {
-  heading: 'Beyond Code. Beyond Classrooms.',
+  heading: 'Learning. Building. Leading.',
   intro:
-    'Technology is a team sport. Alongside building, I organise, connect and grow the communities around it.',
+    'I build alongside other people: contributing to student technology communities, campus initiatives, hackathons and digital content.',
   roles: [
     {
       id: 'aws-community',
@@ -403,67 +598,53 @@ export const valueStatement =
  * ============================================================ */
 export const journey: TimelineEntry[] = [
   {
-    id: 'cs',
+    id: 'beginning',
     label: 'Chapter 01',
-    title: 'Computer Science Education',
-    description: 'Beginning a B.Tech in Computer Science & Engineering at Amity University Patna.',
+    title: 'Beginning in Technology',
+    description: 'Starting a Computer Science and Engineering journey at Amity University Patna.',
     icon: 'GraduationCap',
   },
   {
     id: 'web',
     label: 'Chapter 02',
-    title: 'Exploring Web Development',
-    description: 'Learning to build for the web and shipping real interfaces.',
+    title: 'Exploring Programming & Web Development',
+    description: 'Learning programming fundamentals and building responsive web experiences.',
     icon: 'Code2',
   },
   {
-    id: 'uiux',
+    id: 'products',
     label: 'Chapter 03',
-    title: 'UI/UX Design Journey',
-    description: 'Moving from making things work to making things feel right.',
-    icon: 'PenTool',
-  },
-  {
-    id: 'formshala',
-    label: 'Chapter 04',
-    title: 'Building Formshala',
-    description: 'Launching a multi-utility digital platform used for everyday documentation.',
+    title: 'Building Digital Products',
+    description: 'Turning practical ideas into products such as Formshala and community websites.',
     icon: 'Rocket',
   },
   {
-    id: 'ai-cloud',
-    label: 'Chapter 05',
-    title: 'Exploring AI & Cloud',
-    description: 'Diving into AI and cloud technologies to build smarter, scalable products.',
-    icon: 'Cloud',
-  },
-  {
-    id: 'prototypes',
-    label: 'Chapter 06',
-    title: 'Developing Prototypes',
-    description: 'Prototyping ideas that address real, local problems.',
-    icon: 'FlaskConical',
-  },
-  {
-    id: 'hackathons',
-    label: 'Chapter 07',
-    title: 'Hackathon Participation',
-    description: 'Building under pressure, learning fast, collaborating deeply.',
-    icon: 'Swords',
-  },
-  {
     id: 'community',
-    label: 'Chapter 08',
-    title: 'Technical Community Involvement',
-    description: 'Growing student technology communities and connecting builders.',
+    label: 'Chapter 04',
+    title: 'Joining Technology Communities',
+    description: 'Connecting with student builders and contributing to campus technology initiatives.',
     icon: 'Users',
   },
   {
-    id: 'events',
-    label: 'Chapter 09',
-    title: 'Event Organization',
-    description: 'Organising technical events and initiatives with measurable participation.',
-    icon: 'CalendarCheck',
+    id: 'hackathons',
+    label: 'Chapter 05',
+    title: 'Participating in Hackathons',
+    description: 'Exploring ideas, collaborating under time pressure and learning through building.',
+    icon: 'Swords',
+  },
+  {
+    id: 'ai-cloud',
+    label: 'Chapter 06',
+    title: 'Exploring AI & Cloud',
+    description: 'Developing foundations in AI and cloud computing through study and product experiments.',
+    icon: 'Cloud',
+  },
+  {
+    id: 'entrepreneurship',
+    label: 'Chapter 07',
+    title: 'Working Toward Entrepreneurship',
+    description: 'Learning how to shape useful products into thoughtful, sustainable ventures.',
+    icon: 'Rocket',
   },
 ]
 
@@ -484,15 +665,7 @@ export const mediaProjects: GalleryItem[] = []
 /* ============================================================
  *  CONTACT COLLABORATION OPTIONS
  * ============================================================ */
-export const collaborationOptions = [
-  'Product Development',
-  'UI/UX Design',
-  'Technical Collaborations',
-  'Event Partnerships',
-  'Community Initiatives',
-  'Internship Opportunities',
-  'Entrepreneurial Projects',
-]
+export const collaborationOptions = site.collaborationOptions
 
 /* ============================================================
  *  HELPERS
@@ -509,7 +682,7 @@ export function has(value?: string | null): value is string {
 export const availableSocials = site.socials.filter((s) => has(s.url))
 
 export const STATUS_LABEL: Record<ProjectStatus, string> = {
-  live: 'Live Product',
+  live: 'Live / Deployed',
   prototype: 'Working Prototype',
   experimental: 'Experimental',
   concept: 'Product Concept',

@@ -1,5 +1,4 @@
 import { useEffect, useRef, useState, type MouseEvent } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
 import {
   BookOpen,
   Film,
@@ -13,7 +12,7 @@ import {
   VolumeX,
   type LucideIcon,
 } from 'lucide-react'
-import { GlassPanel } from '../ui/GlassPanel'
+import { PremiumGlassBanner } from '../ui/PremiumGlassBanner'
 import { Reveal } from '../ui/Reveal'
 import { SectionHeading } from '../ui/SectionHeading'
 import { SmartImage } from '../ui/SmartImage'
@@ -182,8 +181,6 @@ function ShowreelGallery({ items }: { items: GalleryItem[] }) {
 }
 
 export function Media() {
-  const reduced = useReducedMotion()
-
   return (
     <section id="media" className="relative px-5 py-28 sm:px-8 sm:py-36">
       <div className="pointer-events-none absolute inset-0 flex justify-center" aria-hidden>
@@ -232,48 +229,55 @@ export function Media() {
               </Reveal>
             ) : (
               <Reveal variant="scale">
-                <GlassPanel strong className="noise overflow-hidden p-2.5 sm:p-3">
-                  <div className="relative aspect-video overflow-hidden rounded-[20px] bg-[radial-gradient(120%_120%_at_50%_0%,#1a1f27_0%,#0a0c10_55%,#050608_100%)]">
-                    <div className="absolute inset-0 opacity-[0.12] [background:linear-gradient(0deg,rgba(255,255,255,0.14)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.14)_1px,transparent_1px)] [background-size:34px_34px]" />
-                    <div className="absolute inset-0 bg-[radial-gradient(80%_80%_at_50%_50%,transparent_30%,rgba(5,6,8,0.85)_100%)]" />
-
-                    <div className="relative flex h-full flex-col items-center justify-center gap-5 px-6 text-center">
-                      <motion.span
-                        aria-hidden
-                        className="relative flex h-16 w-16 items-center justify-center rounded-full border border-white/15 bg-white/[0.04]"
-                        animate={
-                          reduced
-                            ? undefined
-                            : {
-                                boxShadow: [
-                                  '0 0 0 0 rgba(119,191,255,0.25)',
-                                  '0 0 0 18px rgba(119,191,255,0)',
-                                ],
-                              }
-                        }
-                        transition={
-                          reduced
-                            ? { duration: 0 }
-                            : { duration: 2.6, repeat: Infinity, ease: 'easeOut' }
-                        }
-                      >
-                        <Play className="h-6 w-6 translate-x-0.5 text-ice" />
-                      </motion.span>
-                      <div>
-                        <p className="font-display text-lg font-medium text-pearl">
-                          Showreel Coming Soon
-                        </p>
-                        <p className="mt-2 max-w-sm text-sm leading-relaxed text-platinum/55">
-                          Selected creative work and case reels will appear here.
-                        </p>
+                <PremiumGlassBanner className="overflow-hidden" surfaceClassName="noise p-2.5 sm:p-3">
+                  <div className="relative aspect-video overflow-hidden rounded-[20px] bg-[radial-gradient(110%_100%_at_10%_0%,#232b35_0%,#0c1016_52%,#07090c_100%)] p-5 sm:p-8">
+                    <div className="absolute inset-0 opacity-[0.1] [background:linear-gradient(0deg,rgba(255,255,255,0.16)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.16)_1px,transparent_1px)] [background-size:32px_32px]" />
+                    <div className="relative flex h-full flex-col justify-between">
+                      <div className="flex items-start justify-between gap-4">
+                        <div>
+                          <p className="font-mono text-[9px] uppercase tracking-[0.3em] text-ice/75 sm:text-[10px]">
+                            Creative practice
+                          </p>
+                          <h3 className="mt-3 max-w-md font-display text-[clamp(1.65rem,4vw,3rem)] font-medium leading-[1.02] text-pearl">
+                            Ideas, shaped into stories.
+                          </h3>
+                        </div>
+                        <span className="hidden h-11 w-11 shrink-0 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] text-gold sm:flex">
+                          <Sparkles className="h-5 w-5" />
+                        </span>
                       </div>
-                      <span className="inline-flex items-center gap-2 text-[10px] uppercase tracking-[0.28em] text-platinum/40">
-                        <span className="h-1.5 w-1.5 rounded-full bg-gold/70" />
-                        Only real, published work
-                      </span>
+
+                      <div className="grid grid-cols-3 gap-2 sm:gap-3">
+                        {[
+                          ['01', 'Find the idea'],
+                          ['02', 'Shape the story'],
+                          ['03', 'Share with purpose'],
+                        ].map(([number, label], index) => (
+                          <div
+                            key={number}
+                            className={cn(
+                              'min-w-0 rounded-xl border p-3 sm:rounded-2xl sm:p-4',
+                              index === 1
+                                ? 'border-ice/25 bg-ice/[0.08]'
+                                : 'border-white/[0.1] bg-black/20',
+                            )}
+                          >
+                            <span className="font-mono text-[8px] tracking-[0.2em] text-platinum/45 sm:text-[9px]">
+                              {number}
+                            </span>
+                            <p className="mt-2 text-[10px] leading-snug text-platinum/80 sm:text-xs">
+                              {label}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
                     </div>
                   </div>
-                </GlassPanel>
+                  <p className="px-3 pb-2 pt-4 text-xs leading-relaxed text-platinum/50 sm:px-5 sm:text-sm">
+                    Digital content, event communication and product storytelling. This is a
+                    description of my creative practice, not a fabricated reel or client showcase.
+                  </p>
+                </PremiumGlassBanner>
               </Reveal>
             )}
           </div>

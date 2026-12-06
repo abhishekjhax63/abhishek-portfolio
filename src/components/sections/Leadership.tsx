@@ -14,10 +14,10 @@ import {
   X,
 } from 'lucide-react'
 import { SectionHeading } from '../ui/SectionHeading'
-import { GlassPanel } from '../ui/GlassPanel'
+import { PremiumGlassBanner } from '../ui/PremiumGlassBanner'
 import { Reveal } from '../ui/Reveal'
 import { SmartImage } from '../ui/SmartImage'
-import { eventGallery, leadership } from '../../config/site'
+import { eventGallery, hackathonProfile, leadership } from '../../config/site'
 
 /** Distinct icon per role id (text-only — no logos, no implied endorsement). */
 const ROLE_ICONS: Record<string, typeof Cloud> = {
@@ -85,7 +85,7 @@ export function Leadership() {
 
         {/* Verified highlight — the AWS community event */}
         <Reveal variant="scale" className="mt-14">
-          <GlassPanel strong className="relative overflow-hidden rounded-3xl p-8 sm:p-12">
+          <PremiumGlassBanner float className="overflow-hidden" surfaceClassName="p-8 sm:p-12">
             <span
               aria-hidden
               className="pointer-events-none absolute inset-0 opacity-60 [background:radial-gradient(120%_120%_at_88%_0%,rgba(119,191,255,0.18),transparent_55%)]"
@@ -117,7 +117,7 @@ export function Leadership() {
                 </div>
               </div>
             </div>
-          </GlassPanel>
+          </PremiumGlassBanner>
         </Reveal>
 
         {/* Roles */}
@@ -126,9 +126,10 @@ export function Leadership() {
             const Icon = ROLE_ICONS[role.id] ?? Sparkles
             return (
               <Reveal key={role.id} variant="fade" delay={i * 0.06} className="h-full">
-                <GlassPanel
+                <PremiumGlassBanner
                   as="article"
-                  className="group relative h-full overflow-hidden rounded-3xl p-6 transition-[transform,border-color] duration-500 ease-premium hover:-translate-y-1 hover:border-white/25"
+                  className="h-full transition-transform duration-500 ease-premium hover:-translate-y-1"
+                  surfaceClassName="h-full p-6"
                 >
                   <span
                     aria-hidden
@@ -148,11 +149,38 @@ export function Leadership() {
                       {role.description}
                     </p>
                   </div>
-                </GlassPanel>
+                </PremiumGlassBanner>
               </Reveal>
             )
           })}
         </div>
+
+        <Reveal variant="fade" delay={0.08} className="mt-8">
+          <PremiumGlassBanner surfaceClassName="flex flex-col gap-5 p-6 sm:flex-row sm:items-center sm:justify-between sm:p-8">
+            <div className="flex items-start gap-4">
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold/25 bg-gold/[0.06] text-gold">
+                <Trophy className="h-5 w-5" aria-hidden />
+              </span>
+              <div>
+                <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-gold/75">
+                  Hackathon participation
+                </p>
+                <h3 className="mt-2 font-display text-xl font-medium text-pearl">
+                  {hackathonProfile.name}
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-platinum/65">
+                  {hackathonProfile.description}
+                </p>
+              </div>
+            </div>
+            <div className="shrink-0 rounded-xl border border-white/[0.08] bg-black/[0.14] px-4 py-3 text-sm text-platinum/75 sm:max-w-xs">
+              {hackathonProfile.result}
+              <span className="mt-1 block text-[10px] leading-relaxed text-platinum/40">
+                {hackathonProfile.sourceNote}
+              </span>
+            </div>
+          </PremiumGlassBanner>
+        </Reveal>
 
         {/* Event gallery — rendered only when real photographs exist */}
         {hasGallery && (

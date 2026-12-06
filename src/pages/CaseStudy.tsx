@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'motion/react'
 import { Link, useParams } from 'react-router-dom'
 import { ArrowLeft, Check, Info, X } from 'lucide-react'
 import { Button3D } from '../components/ui/Button3D'
-import { GlassPanel } from '../components/ui/GlassPanel'
+import { PremiumGlassBanner } from '../components/ui/PremiumGlassBanner'
 import { MonogramMark } from '../components/ui/MonogramMark'
 import { Reveal } from '../components/ui/Reveal'
 import { SectionHeading } from '../components/ui/SectionHeading'
@@ -22,7 +22,7 @@ const ACCENT: Record<Accent, { hex: string; rgb: string }> = {
 
 /** Honest maturity copy — only shown for prototype / concept work. */
 const MATURITY_NOTE: Record<ProjectStatus, string> = {
-  live: 'A live, shipped product in active use.',
+  live: 'A publicly deployed website or product. Features shown here are limited to what is publicly available.',
   prototype:
     'A functional but evolving build. Scope and features may change as it develops.',
   experimental: 'An experimental build exploring an idea, not a finished product.',
@@ -208,18 +208,24 @@ export function CaseStudy() {
               {project.summary}
             </p>
           </Reveal>
+          {project.role && (
+            <p className="mt-5 inline-flex items-center gap-2 rounded-full border border-white/[0.1] bg-white/[0.025] px-4 py-2 text-xs text-platinum/70">
+              <span className="h-1.5 w-1.5 rounded-full bg-ice" />
+              Role: {project.role}
+            </p>
+          )}
         </header>
 
         {/* maturity honesty note */}
         {isMature && (
           <Reveal variant="fade" delay={0.12} className="mt-8">
-            <GlassPanel strong className="flex items-start gap-3 p-4 sm:p-5">
+            <PremiumGlassBanner surfaceClassName="flex items-start gap-3 p-4 sm:p-5">
               <Info className="mt-0.5 h-4 w-4 shrink-0" style={{ color: accent.hex }} />
               <p className="text-sm leading-relaxed text-platinum/75">
                 <span className="font-display font-semibold text-pearl">{STATUS_LABEL[project.status]}.</span>{' '}
                 {MATURITY_NOTE[project.status]}
               </p>
-            </GlassPanel>
+            </PremiumGlassBanner>
           </Reveal>
         )}
 
@@ -263,14 +269,26 @@ export function CaseStudy() {
           <section>
             <SectionHeading
               index="01"
-              eyebrow="Overview"
+              eyebrow="Product vision"
               title="What it is"
               description={project.description}
             />
           </section>
 
+          {project.problem && (
+            <section>
+              <SectionHeading index="02" eyebrow="Problem" title="The need behind the idea" description={project.problem} />
+            </section>
+          )}
+
+          {project.solution && (
+            <section>
+              <SectionHeading index="03" eyebrow="Solution" title="A practical response" description={project.solution} />
+            </section>
+          )}
+
           <section>
-            <SectionHeading index="02" eyebrow="Features" title="What it does" />
+            <SectionHeading index="04" eyebrow="Key features" title="What it does" />
             <Reveal variant="fade" delay={0.05} className="mt-8">
               <ul className="grid gap-x-8 gap-y-4 sm:grid-cols-2">
                 {project.highlights.map((item) => (
@@ -291,8 +309,30 @@ export function CaseStudy() {
             </Reveal>
           </section>
 
+          {project.experience && (
+            <section>
+              <SectionHeading
+                index="05"
+                eyebrow="User experience"
+                title="Designed around the task"
+                description={project.experience}
+              />
+            </section>
+          )}
+
+          {project.journeyNote && (
+            <section>
+              <SectionHeading
+                index="06"
+                eyebrow="Development journey"
+                title="Built through iteration"
+                description={project.journeyNote}
+              />
+            </section>
+          )}
+
           <section>
-            <SectionHeading index="03" eyebrow="Stack" title="Tech & Focus" />
+            <SectionHeading index="07" eyebrow="Stack" title="Tech & Focus" />
             <Reveal variant="fade" delay={0.05}>
               <div className="mt-8 flex flex-wrap gap-2.5">
                 {project.tech.map((tech) => (
@@ -307,8 +347,19 @@ export function CaseStudy() {
             </Reveal>
           </section>
 
+          {project.future && (
+            <section>
+              <SectionHeading
+                index="08"
+                eyebrow="Future scalability"
+                title="Where it can grow"
+                description={project.future}
+              />
+            </section>
+          )}
+
           <section>
-            <SectionHeading index="04" eyebrow="Links" title="Explore the product" />
+            <SectionHeading index="09" eyebrow="Links" title="Explore the product" />
             {links.length > 0 ? (
               <div className="mt-8 flex flex-wrap gap-3">
                 {links.map((link) => (
@@ -329,7 +380,7 @@ export function CaseStudy() {
 
         {/* next / CTA */}
         <section className="mt-24">
-          <GlassPanel strong className="relative overflow-hidden p-8 sm:p-12">
+          <PremiumGlassBanner className="overflow-hidden" surfaceClassName="p-8 sm:p-12">
             <div
               aria-hidden
               className="pointer-events-none absolute -right-20 -top-20 h-64 w-64 rounded-full blur-3xl"
@@ -354,7 +405,7 @@ export function CaseStudy() {
                 </Button3D>
               </div>
             </div>
-          </GlassPanel>
+          </PremiumGlassBanner>
         </section>
       </div>
 

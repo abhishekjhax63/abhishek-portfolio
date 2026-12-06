@@ -1,17 +1,12 @@
-import { useRef } from 'react'
-import type { PointerEvent as ReactPointerEvent } from 'react'
-import {
-  motion,
-  useMotionValue,
-  useReducedMotion,
-  useSpring,
-  useTransform,
-} from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Hammer, PenTool, Sparkles, TrendingUp, Users, type LucideIcon } from 'lucide-react'
-import { valuePillars, valueStatement } from '../../config/site'
+import { collaborationOptions, valuePillars, valueStatement } from '../../config/site'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
+import { PremiumGlassBanner } from '../ui/PremiumGlassBanner'
 import { cn } from '../../lib/utils'
+import { Button3D } from '../ui/Button3D'
+import { scrollToSection } from '../../lib/useLenis'
 
 type Pillar = (typeof valuePillars)[number]
 type Accent = Pillar['accent']
@@ -55,43 +50,9 @@ const ACCENT: Record<
  * a spring hover lift and a ghosted key word for typographic depth.
  */
 function ValueTile({ pillar, index }: { pillar: Pillar; index: number }) {
-  const ref = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const Icon = PILLAR_ICONS[pillar.icon] ?? Sparkles
   const accent = ACCENT[pillar.accent]
-
-  const rx = useMotionValue(0)
-  const ry = useMotionValue(0)
-  const rotateX = useSpring(rx, { stiffness: 150, damping: 18, mass: 0.4 })
-  const rotateY = useSpring(ry, { stiffness: 150, damping: 18, mass: 0.4 })
-
-  const hx = useMotionValue(50)
-  const hy = useMotionValue(50)
-  const highlight = useTransform(
-    [hx, hy],
-    ([x, y]: number[]) =>
-      `radial-gradient(240px circle at ${x}% ${y}%, ${accent.glow}, transparent 62%)`,
-  )
-
-  function handleMove(e: ReactPointerEvent<HTMLElement>) {
-    if (reduced || e.pointerType !== 'mouse') return
-    const el = ref.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width
-    const py = (e.clientY - rect.top) / rect.height
-    hx.set(px * 100)
-    hy.set(py * 100)
-    ry.set((px - 0.5) * 14)
-    rx.set((py - 0.5) * -12)
-  }
-
-  function handleLeave() {
-    rx.set(0)
-    ry.set(0)
-    hx.set(50)
-    hy.set(50)
-  }
 
   return (
     <motion.div
@@ -101,24 +62,23 @@ function ValueTile({ pillar, index }: { pillar: Pillar; index: number }) {
       viewport={{ once: true, amount: 0.3 }}
       transition={{ duration: 0.7, delay: index * 0.08, ease: [0.22, 1, 0.36, 1] }}
     >
-      <motion.article
-        ref={ref}
-        onPointerMove={handleMove}
-        onPointerLeave={handleLeave}
-        style={{ rotateX, rotateY }}
+      <motion.div
         whileHover={reduced ? undefined : { y: -10 }}
         transition={{ type: 'spring', stiffness: 260, damping: 24 }}
-        className={cn(
-          'group relative flex h-full min-h-[19rem] flex-col justify-between overflow-hidden rounded-3xl border bg-graphite/70 p-6 sm:p-7',
-          'edge-light will-change-transform',
-          accent.ring,
-        )}
+        className="h-full will-change-transform"
       >
-        {/* cursor-following specular light */}
-        <motion.span
+      <PremiumGlassBanner
+        as="article"
+        className="h-full"
+        surfaceClassName="group relative flex h-full min-h-[19rem] flex-col justify-between overflow-hidden p-6 sm:p-7"
+        accent={pillar.accent}
+      >
+        <span
           aria-hidden
-          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-          style={{ background: highlight }}
+          className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-35"
+          style={{
+            background: `radial-gradient(70% 55% at 50% 0%, ${accent.glow}, transparent 75%)`,
+          }}
         />
         {/* top sheen line */}
         <span
@@ -158,7 +118,8 @@ function ValueTile({ pillar, index }: { pillar: Pillar; index: number }) {
             className={cn('mt-6 block h-px w-16 bg-gradient-to-r to-transparent', accent.bar)}
           />
         </div>
-      </motion.article>
+      </PremiumGlassBanner>
+      </motion.div>
     </motion.div>
   )
 }
@@ -196,9 +157,7 @@ function ValueMarquee() {
 }
 
 /**
- * §16 — How I Create Value.
- * The four capabilities (BUILD · DESIGN · GROW · LEAD) presented as
- * interactive pseudo-3D tiles, closed by the value statement pull-quote.
+ * Collaboration opportunities supported by four interactive capability tiles.
  */
 export function ValueSection() {
   return (
@@ -206,9 +165,9 @@ export function ValueSection() {
       <div className="mx-auto max-w-8xl">
         <SectionHeading
           index="16"
-          eyebrow="Value Proposition"
-          title="How I Create Value"
-          description="Four capabilities I bring to every product, community and collaboration."
+          eyebrow="Collaboration"
+          title="Great Ideas Deserve Great Execution."
+          description="I'm interested in collaborating with ambitious individuals, innovative startups and technology teams that are building meaningful products. Whether it's developing a digital platform, improving user experience, exploring AI-powered solutions or contributing to a new idea, I'm always excited to learn, collaborate and create."
         />
 
         <ValueMarquee />
@@ -218,6 +177,34 @@ export function ValueSection() {
             <ValueTile key={pillar.id} pillar={pillar} index={i} />
           ))}
         </div>
+
+        <Reveal variant="fade">
+          <div className="mt-12 border-y border-white/[0.08] py-7">
+            <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-platinum/45">
+              Areas of collaboration
+            </p>
+            <div className="mt-4 flex flex-wrap gap-2.5">
+              {collaborationOptions.map((option) => (
+                <span
+                  key={option}
+                  className="rounded-full border border-white/[0.1] bg-white/[0.025] px-4 py-2.5 text-xs text-platinum/75"
+                >
+                  {option}
+                </span>
+              ))}
+            </div>
+            <p className="mt-6 max-w-3xl text-sm leading-relaxed text-platinum/60">
+              Let's learn, collaborate and create meaningful products together.
+            </p>
+            <Button3D
+              className="mt-6"
+              onClick={() => scrollToSection('#contact')}
+              ariaLabel="Let's build something together"
+            >
+              Let&apos;s Build Something Together
+            </Button3D>
+          </div>
+        </Reveal>
 
         <Reveal variant="fade">
           <blockquote className="relative mx-auto mt-20 max-w-4xl text-center">

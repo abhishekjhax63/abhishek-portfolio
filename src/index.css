@@ -135,6 +135,227 @@
     -webkit-text-fill-color: transparent;
   }
 
+  .nameplate-metal {
+    font-family: 'Bodoni Moda', 'Playfair Display', Georgia, serif;
+    background: linear-gradient(
+      180deg,
+      #ffffff 0%,
+      #dce2e8 22%,
+      #9099a4 43%,
+      #ffffff 51%,
+      #aab2bb 67%,
+      #f5f7f9 78%,
+      #737d88 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+    -webkit-text-stroke: 0.35px rgba(255, 255, 255, 0.62);
+    filter:
+      drop-shadow(0 1px 0 rgba(255, 255, 255, 0.45))
+      drop-shadow(0 3px 0 rgba(105, 114, 124, 0.9))
+      drop-shadow(0 8px 14px rgba(0, 0, 0, 0.72));
+  }
+
+  .nameplate-metal::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    color: transparent;
+    background: linear-gradient(
+      112deg,
+      transparent 38%,
+      rgba(255, 255, 255, 0.12) 45%,
+      rgba(255, 255, 255, 0.95) 50%,
+      rgba(255, 255, 255, 0.18) 56%,
+      transparent 64%
+    );
+    background-size: 240% 100%;
+    background-position: 180% 0;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    pointer-events: none;
+  }
+
+  .nameplate-metal[data-revealed='true']::after {
+    animation: nameplate-light-sweep 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .identity-card-shell {
+    isolation: isolate;
+    background: rgba(255, 255, 255, 0.18);
+    box-shadow:
+      0 28px 90px -36px rgba(0, 0, 0, 0.9),
+      0 0 55px -24px rgba(119, 191, 255, 0.52);
+  }
+
+  .profile-avatar-ring {
+    isolation: isolate;
+    background: linear-gradient(135deg, #ffffff, #7e8792 38%, #e6ebf0 56%, #68717c);
+    box-shadow:
+      0 0 0 1px rgba(255, 255, 255, 0.18),
+      0 6px 18px rgba(0, 0, 0, 0.55);
+  }
+
+  .profile-avatar-ring::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    z-index: 0;
+    border-radius: inherit;
+    background: conic-gradient(
+      from 0deg,
+      transparent 0deg 260deg,
+      rgba(255, 255, 255, 0.88) 292deg,
+      rgba(119, 191, 255, 0.5) 316deg,
+      transparent 345deg
+    );
+    animation: avatar-ring-spin 5.5s linear infinite;
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    padding: 2px;
+    pointer-events: none;
+  }
+
+  .identity-card-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.32) 0%,
+      rgba(255, 255, 255, 0.04) 20%,
+      rgba(119, 191, 255, 0.9) 48%,
+      rgba(255, 255, 255, 0.12) 58%,
+      rgba(255, 255, 255, 0.72) 70%,
+      rgba(255, 255, 255, 0.08) 86%
+    );
+    background-size: 260% 260%;
+    background-position: 0% 0%;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .identity-card-shell[data-revealed='true']::before {
+    animation: identity-edge-sweep 3s ease-in-out infinite;
+  }
+
+  .identity-card-shell[data-revealed='true'] {
+    animation: identity-card-float 7s ease-in-out infinite;
+  }
+
+  .identity-card-surface {
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    background: linear-gradient(145deg, rgba(246, 249, 252, 0.14), rgba(11, 14, 19, 0.82));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.32),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.28),
+      0 24px 70px -38px rgba(0, 0, 0, 0.88);
+    backdrop-filter: blur(26px) saturate(145%);
+    -webkit-backdrop-filter: blur(26px) saturate(145%);
+  }
+
+  /* ============================================================
+     UNIVERSAL PREMIUM GLASS BANNER
+     One shared design family for every banner / plate / card.
+     Metallic silver edge + animated shine + glass surface.
+     ============================================================ */
+  .premium-banner-shell {
+    position: relative;
+    isolation: isolate;
+    border-radius: 1.5rem;
+    padding: 1.5px;
+    background: linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.26) 0%,
+      rgba(255, 255, 255, 0.04) 42%,
+      rgba(199, 205, 212, 0.14) 100%
+    );
+    box-shadow:
+      0 44px 120px -52px rgba(0, 0, 0, 0.96),
+      0 0 62px -30px rgba(119, 191, 255, 0.4);
+  }
+
+  .premium-banner-shell::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    padding: 1.5px;
+    border-radius: inherit;
+    background: linear-gradient(
+      125deg,
+      rgba(255, 255, 255, 0.34) 0%,
+      rgba(255, 255, 255, 0.03) 20%,
+      rgba(119, 191, 255, 0.85) 47%,
+      rgba(255, 255, 255, 0.12) 58%,
+      rgba(255, 255, 255, 0.72) 70%,
+      rgba(255, 255, 255, 0.07) 86%
+    );
+    background-size: 260% 260%;
+    background-position: 0% 0%;
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    pointer-events: none;
+  }
+
+  .premium-banner-shell[data-revealed='true']::before {
+    animation: identity-edge-sweep 6s ease-in-out infinite;
+  }
+
+  .premium-banner-surface {
+    position: relative;
+    border-radius: inherit;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    background: linear-gradient(150deg, rgba(24, 29, 37, 0.72), rgba(9, 11, 16, 0.74));
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.22),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.5);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
+  }
+
+  .premium-banner-sheen::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    border-radius: inherit;
+    background: linear-gradient(
+      115deg,
+      transparent 30%,
+      rgba(255, 255, 255, 0.1) 46%,
+      rgba(255, 255, 255, 0.34) 50%,
+      rgba(255, 255, 255, 0.08) 55%,
+      transparent 68%
+    );
+    background-size: 220% 100%;
+    background-position: 160% 0;
+    pointer-events: none;
+  }
+
+  .premium-banner-sheen[data-revealed='true']::after {
+    animation: banner-sheen 7s ease-in-out infinite;
+  }
+
+  .premium-banner-float {
+    animation: identity-card-float 9s ease-in-out infinite;
+  }
+
   .gold-text {
     background: linear-gradient(100deg, #f4e9cf 0%, #cbb58b 45%, #8c7546 70%, #e8d9b6 100%);
     -webkit-background-clip: text;
@@ -209,10 +430,56 @@
   }
 }
 
-/* Cursor: hide native pointer on precise-pointer devices */
-@media (pointer: fine) {
-  .custom-cursor-active,
-  .custom-cursor-active * {
-    cursor: none !important;
+@keyframes nameplate-light-sweep {
+  from {
+    background-position: 180% 0;
+  }
+  to {
+    background-position: -140% 0;
+  }
+}
+
+@keyframes identity-edge-sweep {
+  from {
+    background-position: 0% 0%;
+  }
+  to {
+    background-position: 100% 100%;
+  }
+}
+
+@keyframes identity-card-float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes avatar-ring-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes banner-sheen {
+  0% {
+    background-position: 160% 0;
+  }
+  55%,
+  100% {
+    background-position: -120% 0;
+  }
+}
+
+@keyframes ambient-drift {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+  50% {
+    transform: translate3d(0, -14px, 0);
   }
 }

@@ -1,5 +1,5 @@
-import { useRef, type ReactNode, type MouseEvent } from 'react'
-import { motion, useMotionValue, useSpring, useTransform } from 'motion/react'
+import type { ReactNode } from 'react'
+import { motion } from 'motion/react'
 import { Link } from 'react-router-dom'
 import { ArrowRight } from 'lucide-react'
 import { cn } from '../../lib/utils'
@@ -20,8 +20,6 @@ interface Button3DProps {
   className?: string
   ariaLabel?: string
   disabled?: boolean
-  /** Magnetic + highlight interactions (auto-disabled on touch) */
-  magnetic?: boolean
 }
 
 const sizes: Record<Size, string> = {
@@ -32,13 +30,13 @@ const sizes: Record<Size, string> = {
 
 const variantClass: Record<Variant, string> = {
   metal:
-    'text-obsidian bg-[linear-gradient(180deg,#f7f8fa_0%,#d7dbe0_45%,#b7bec7_100%)] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.9),inset_0_-2px_4px_rgba(0,0,0,0.25)]',
+    'border border-white/60 text-obsidian bg-[linear-gradient(180deg,#ffffff_0%,#e8edf2_32%,#c7cdd4_62%,#aeb6bf_100%)] shadow-[0_20px_42px_-18px_rgba(0,0,0,0.92),inset_0_1px_0_rgba(255,255,255,0.98),inset_0_-2px_5px_rgba(57,65,74,0.32)] hover:shadow-[0_24px_48px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,1),inset_0_-2px_5px_rgba(57,65,74,0.25)]',
   glass:
-    'text-pearl glass hover:border-white/25',
+    'border border-white/20 bg-[linear-gradient(145deg,rgba(255,255,255,0.16),rgba(255,255,255,0.045)_45%,rgba(255,255,255,0.08))] text-pearl shadow-[inset_0_1px_0_rgba(255,255,255,0.32),inset_0_-1px_0_rgba(0,0,0,0.3),0_16px_38px_-22px_rgba(0,0,0,0.9)] backdrop-blur-2xl hover:border-white/40 hover:shadow-[inset_0_1px_0_rgba(255,255,255,0.48),0_20px_42px_-20px_rgba(119,191,255,0.24)]',
   gold:
-    'text-obsidian bg-[linear-gradient(180deg,#f6ead0_0%,#d8c199_45%,#b79c6a_100%)] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.8)]',
+    'border border-[#f4e9cf]/60 text-obsidian bg-[linear-gradient(180deg,#f6ead0_0%,#d8c199_45%,#b79c6a_100%)] shadow-[0_18px_40px_-18px_rgba(0,0,0,0.9),inset_0_1px_0_rgba(255,255,255,0.8)]',
   ghost:
-    'text-platinum border border-white/[0.12] bg-white/[0.02] hover:bg-white/[0.05] hover:border-white/20',
+    'text-platinum border border-white/[0.16] bg-[linear-gradient(145deg,rgba(255,255,255,0.07),rgba(255,255,255,0.015))] shadow-[inset_0_1px_0_rgba(255,255,255,0.16),0_12px_32px_-22px_rgba(0,0,0,0.9)] backdrop-blur-xl hover:bg-white/[0.07] hover:border-white/30',
 }
 
 export function Button3D({
@@ -54,56 +52,9 @@ export function Button3D({
   className,
   ariaLabel,
   disabled,
-  magnetic = true,
 }: Button3DProps) {
-  const ref = useRef<HTMLElement | null>(null)
-  const isTouch =
-    typeof window !== 'undefined' && window.matchMedia('(pointer: coarse)').matches
-  const enableMagnet = magnetic && !isTouch && !disabled
-
-  const mx = useMotionValue(0)
-  const my = useMotionValue(0)
-  const sx = useSpring(mx, { stiffness: 220, damping: 18, mass: 0.42 })
-  const sy = useSpring(my, { stiffness: 220, damping: 18, mass: 0.42 })
-
-  // cursor-following highlight position
-  const hx = useMotionValue(50)
-  const hy = useMotionValue(50)
-  const highlight = useTransform(
-    [hx, hy],
-    ([x, y]: number[]) =>
-      `radial-gradient(120px circle at ${x}% ${y}%, rgba(255,255,255,0.55), transparent 60%)`,
-  )
-
-  function handleMove(e: MouseEvent) {
-    const el = ref.current
-    if (!el) return
-    const rect = el.getBoundingClientRect()
-    const px = (e.clientX - rect.left) / rect.width
-    const py = (e.clientY - rect.top) / rect.height
-    hx.set(px * 100)
-    hy.set(py * 100)
-    if (enableMagnet) {
-      mx.set((px - 0.5) * 14)
-      my.set((py - 0.5) * 10)
-    }
-  }
-
-  function handleLeave() {
-    mx.set(0)
-    my.set(0)
-    hx.set(50)
-    hy.set(50)
-  }
-
   const inner = (
     <>
-      {/* cursor-following specular highlight */}
-      <motion.span
-        aria-hidden
-        className="pointer-events-none absolute inset-0 rounded-[inherit] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
-        style={{ background: highlight }}
-      />
       {/* light sweep */}
       <span
         aria-hidden
@@ -125,26 +76,22 @@ export function Button3D({
   )
 
   const shared =
-    'group relative inline-flex select-none items-center justify-center overflow-hidden rounded-full font-display will-change-transform active:scale-[0.97] transition-[transform,box-shadow,border-color,background] duration-200 ease-premium'
+    'group relative inline-flex select-none items-center justify-center overflow-hidden rounded-full font-display will-change-transform transition-[transform,box-shadow,border-color,background] duration-200 ease-premium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice/70 focus-visible:ring-offset-2 focus-visible:ring-offset-obsidian disabled:cursor-not-allowed'
 
   const classes = cn(shared, sizes[size], variantClass[variant], className)
 
   const motionProps = {
-    style: { x: enableMagnet ? sx : 0, y: enableMagnet ? sy : 0 },
-    onMouseMove: handleMove,
-    onMouseLeave: handleLeave,
-    whileTap: { scale: 0.955, y: 2 },
+    style: {
+      transformPerspective: 900,
+      transformStyle: 'preserve-3d' as const,
+    },
+    whileHover: disabled ? undefined : { y: -1 },
+    whileTap: disabled ? undefined : { scale: 0.955, y: 2 },
   }
 
   if (to) {
     return (
-      <motion.div
-        ref={(n) => {
-          ref.current = n
-        }}
-        className="inline-block"
-        {...motionProps}
-      >
+      <motion.div className="inline-block" {...motionProps}>
         <Link to={to} className={classes} aria-label={ariaLabel} onClick={onClick}>
           {inner}
         </Link>
@@ -155,9 +102,6 @@ export function Button3D({
   if (href) {
     return (
       <motion.a
-        ref={(n) => {
-          ref.current = n
-        }}
         href={href}
         target="_blank"
         rel="noopener noreferrer"
@@ -172,9 +116,6 @@ export function Button3D({
 
   return (
     <motion.button
-      ref={(n) => {
-        ref.current = n
-      }}
       type={type}
       onClick={onClick}
       disabled={disabled}

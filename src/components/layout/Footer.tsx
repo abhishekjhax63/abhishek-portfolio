@@ -4,8 +4,6 @@ import { site, availableSocials, has } from '../../config/site'
 import { scrollToSection } from '../../lib/useLenis'
 
 export function Footer() {
-  const year = new Date().getFullYear()
-
   return (
     <footer className="relative border-t border-white/[0.08] px-5 pb-10 pt-20 sm:px-8">
       <div className="mx-auto max-w-8xl">
@@ -18,12 +16,12 @@ export function Footer() {
               <div>
                 <div className="font-display text-lg font-semibold text-pearl">{site.name}</div>
                 <div className="text-[10px] uppercase tracking-[0.3em] text-platinum/50">
-                  Creative Developer & Product Builder
+                  Developer. Designer. Builder.
                 </div>
               </div>
             </div>
             <p className="mt-6 text-sm leading-relaxed text-platinum/60">
-              {site.secondaryHeadline}
+              Building technology with purpose.
             </p>
           </div>
 
@@ -34,8 +32,9 @@ export function Footer() {
               </div>
               <ul className="space-y-2 text-sm text-platinum/70">
                 {[
-                  ['World', '#doors'],
-                  ['Work', '#work'],
+                  ['About', '#about'],
+                  ['Projects', '#work'],
+                  ['Skills', '#skills'],
                   ['Journey', '#journey'],
                   ['Contact', '#contact'],
                 ].map(([label, target]) => (
@@ -56,7 +55,7 @@ export function Footer() {
                 Connect
               </div>
               <ul className="space-y-2 text-sm text-platinum/70">
-                {availableSocials.map((s) => (
+                {availableSocials.filter((s) => s.id !== 'email').map((s) => (
                   <li key={s.id}>
                     <a
                       href={s.url}
@@ -83,12 +82,10 @@ export function Footer() {
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-white/[0.08] pt-8 text-[11px] uppercase tracking-[0.24em] text-platinum/40 sm:flex-row sm:items-center">
           <span>
-            © {year} {site.name} — {site.location}
+            © 2026 {site.name}. All rights reserved.
           </span>
-          <button
-            onClick={() => scrollToSection('#top')}
-            className="transition-colors hover:text-pearl"
-          >
+          <span>Designed with creativity. Built with curiosity.</span>
+          <button onClick={() => scrollToSection('#top')} className="transition-colors hover:text-pearl">
             Back to top ↑
           </button>
         </div>
