@@ -31,7 +31,7 @@ export function Footer() {
               <div className="mb-4 text-[10px] uppercase tracking-[0.3em] text-platinum/40">
                 Explore
               </div>
-              <ul className="space-y-2 text-sm text-platinum/70">
+              <ul className="space-y-1 text-sm text-platinum/70">
                 {[
                   ['About', '#about'],
                   ['Projects', '#work'],
@@ -42,7 +42,7 @@ export function Footer() {
                   <li key={label}>
                     <button
                       onClick={() => scrollToSection(target)}
-                      className="transition-colors hover:text-pearl"
+                      className="inline-flex min-h-11 items-center transition-colors hover:text-pearl"
                     >
                       {label}
                     </button>
@@ -55,14 +55,14 @@ export function Footer() {
               <div className="mb-4 text-[10px] uppercase tracking-[0.3em] text-platinum/40">
                 Connect
               </div>
-              <ul className="space-y-2 text-sm text-platinum/70">
+              <ul className="space-y-1 text-sm text-platinum/70">
                 {availableSocials.filter((s) => s.id !== 'email').map((s) => (
                   <li key={s.id}>
                     <a
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 transition-colors hover:text-pearl"
+                      className="inline-flex min-h-11 items-center gap-1.5 transition-colors hover:text-pearl"
                     >
                       {s.label}
                       <ArrowUpRight className="h-3.5 w-3.5" />
@@ -71,7 +71,10 @@ export function Footer() {
                 ))}
                 {has(site.contact.email) && (
                   <li>
-                    <a href={`mailto:${site.contact.email}`} className="hover:text-pearl">
+                    <a
+                      href={`mailto:${site.contact.email}`}
+                      className="inline-flex min-h-11 items-center hover:text-pearl"
+                    >
                       Email
                     </a>
                   </li>
@@ -86,7 +89,10 @@ export function Footer() {
             © 2026 {site.name}. All rights reserved.
           </span>
           <span>Designed with creativity. Built with curiosity.</span>
-          <button onClick={() => scrollToSection('#top')} className="transition-colors hover:text-pearl">
+          <button
+            onClick={() => scrollToSection('#top')}
+            className="inline-flex min-h-11 items-center transition-colors hover:text-pearl"
+          >
             Back to top ↑
           </button>
         </div>

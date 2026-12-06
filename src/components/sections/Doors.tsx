@@ -1,13 +1,17 @@
+import { Suspense, lazy, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { motion } from 'motion/react'
 import { ArrowRight } from 'lucide-react'
-import { SceneCanvas } from '../three/SceneCanvas'
-import { DoorsScene } from '../three/DoorsScene'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { doors } from '../../config/doors'
-import { useDeviceInfo } from '../../lib/useDeviceInfo'
+import { isLiteProfile } from '../../lib/useDeviceInfo'
 import { cn } from '../../lib/utils'
+
+/* The 3D corridor is code-split so three.js is never part of the entry graph. */
+const DoorsStage = lazy(() =>
+  import('../three/DoorsStage').then((m) => ({ default: m.DoorsStage })),
+)
 
 const accentBar: Record<string, string> = {
   ice: 'from-ice/80',
@@ -17,8 +21,10 @@ const accentBar: Record<string, string> = {
 
 export function Doors() {
   const navigate = useNavigate()
-  const { isTouch, tier } = useDeviceInfo()
-  const use3D = !isTouch && tier !== 'mobile'
+  // Decided synchronously from the pre-paint profile: low-powered devices get
+  // the native card layout immediately (no 3D flash, no three.js download).
+  const [lite] = useState(isLiteProfile)
+  const use3D = !lite
 
   function enter(id: string) {
     navigate(`/door/${id}`)
@@ -43,9 +49,9 @@ export function Doors() {
             transition={{ duration: 1, ease: [0.22, 1, 0.36, 1] }}
             className="relative mt-14 h-[64vh] min-h-[520px] w-full overflow-hidden rounded-[32px] border border-white/[0.08]"
           >
-            <SceneCanvas camera={{ position: [0, 0.9, 9.5], fov: 42 }}>
-              <DoorsScene onSelect={enter} />
-            </SceneCanvas>
+            <Suspense fallback={null}>
+              <DoorsStage onSelect={enter} />
+            </Suspense>
             <div className="pointer-events-none absolute inset-x-0 bottom-0 flex items-center justify-between px-6 py-5">
               <span className="font-mono text-[10px] uppercase tracking-[0.3em] text-platinum/50">
                 Hover a door · Click to enter

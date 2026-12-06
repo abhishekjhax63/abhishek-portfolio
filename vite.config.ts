@@ -15,7 +15,6 @@ export default defineConfig({
           if (id.includes('node_modules')) {
             if (id.includes('three')) return 'vendor-three'
             if (id.includes('motion')) return 'vendor-motion'
-            if (id.includes('gsap')) return 'vendor-gsap'
             if (id.includes('react-router')) return 'vendor-router'
             if (id.includes('react')) return 'vendor-react'
             if (id.includes('lucide')) return 'vendor-icons'

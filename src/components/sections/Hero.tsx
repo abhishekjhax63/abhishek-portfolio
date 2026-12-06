@@ -255,7 +255,7 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
                               target="_blank"
                               rel="noopener noreferrer"
                               aria-label={`Open Abhishek Jha on ${social.label}`}
-                              className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-platinum transition-colors hover:border-ice/50 hover:bg-ice/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice"
+                              className="flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-white/[0.06] text-platinum transition-colors hover:border-ice/50 hover:bg-ice/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ice"
                             >
                               <SocialIcon id={social.id} className="h-4 w-4" />
                             </a>
@@ -276,7 +276,7 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ delay: 1.6, duration: 1 }}
-          className="mt-14 flex w-fit items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-platinum/50 transition-colors hover:text-pearl"
+          className="mt-14 flex min-h-11 w-fit items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-platinum/50 transition-colors hover:text-pearl"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">
             <ArrowDown className="h-4 w-4 animate-bounce" />

@@ -1,12 +1,8 @@
 import { useEffect, useRef } from 'react'
 import Lenis from 'lenis'
-import { gsap } from 'gsap'
-import { ScrollTrigger } from 'gsap/ScrollTrigger'
-
-gsap.registerPlugin(ScrollTrigger)
 
 /**
- * Global Lenis smooth scrolling wired into GSAP ScrollTrigger.
+ * Global Lenis smooth scrolling.
  * Disabled automatically for users who prefer reduced motion.
  */
 export function useLenis() {
@@ -26,18 +22,19 @@ export function useLenis() {
     })
     lenisRef.current = lenis
 
-    // Bridge Lenis -> ScrollTrigger
-    lenis.on('scroll', ScrollTrigger.update)
-
-    const raf = (time: number) => lenis.raf(time * 1000)
-    gsap.ticker.add(raf)
-    gsap.ticker.lagSmoothing(0)
+    // Drive Lenis with its own RAF loop.
+    let rafId = 0
+    const loop = (time: number) => {
+      lenis.raf(time)
+      rafId = requestAnimationFrame(loop)
+    }
+    rafId = requestAnimationFrame(loop)
 
     // Expose for anchor scrolling
     ;(window as unknown as { __lenis?: Lenis }).__lenis = lenis
 
     return () => {
-      gsap.ticker.remove(raf)
+      cancelAnimationFrame(rafId)
       lenis.destroy()
       lenisRef.current = null
       delete (window as unknown as { __lenis?: Lenis }).__lenis

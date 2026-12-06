@@ -40,15 +40,16 @@ export function PremiumGlassBanner({
 }: PremiumGlassBannerProps) {
   const [node, setNode] = useState<HTMLElement | null>(null)
   const [revealed, setRevealed] = useState(false)
+  const [active, setActive] = useState(false)
 
   useEffect(() => {
     if (!node) return
+    // Stays subscribed so the metallic-edge + sheen sweeps run ONLY while the
+    // plate is on screen (saves paint work on long, banner-heavy pages).
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting) {
-          setRevealed(true)
-          observer.disconnect()
-        }
+        setActive(entry.isIntersecting)
+        if (entry.isIntersecting) setRevealed(true)
       },
       { threshold: 0.18, rootMargin: '0px 0px -8% 0px' },
     )
@@ -63,10 +64,12 @@ export function PremiumGlassBanner({
     className,
   )
   const revealAttr = revealed ? 'true' : 'false'
+  const activeAttr = active ? 'true' : 'false'
 
   const surface = (
     <div
       data-revealed={revealAttr}
+      data-active={activeAttr}
       className={cn('premium-banner-surface', sheen && 'premium-banner-sheen', surfaceClassName)}
     >
       <span aria-hidden data-revealed={revealAttr} className="premium-banner-spot" />
@@ -74,7 +77,12 @@ export function PremiumGlassBanner({
     </div>
   )
 
-  const shared = { ref: setNode, 'data-revealed': revealAttr, className: shellClass } as const
+  const shared = {
+    ref: setNode,
+    'data-revealed': revealAttr,
+    'data-active': activeAttr,
+    className: shellClass,
+  } as const
 
   if (as === 'article') return <article {...shared}>{surface}</article>
   if (as === 'section') return <section {...shared}>{surface}</section>

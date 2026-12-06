@@ -78,7 +78,7 @@ export function Navbar() {
         <div className="mx-auto flex max-w-8xl items-center justify-between px-5 sm:px-8">
           <button
             onClick={() => go('#top')}
-            className="group flex items-center gap-3"
+            className="group flex min-h-11 items-center gap-3"
             aria-label="Abhishek Jha — home"
           >
             <span className="profile-avatar-ring relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full p-[2px] transition-transform duration-500 group-hover:scale-105">
@@ -134,7 +134,7 @@ export function Navbar() {
             </button>
             <button
               onClick={() => setOpen(true)}
-              className="flex h-10 w-10 items-center justify-center rounded-xl glass edge-light text-pearl lg:hidden"
+              className="flex h-11 w-11 items-center justify-center rounded-xl glass edge-light text-pearl lg:hidden"
               aria-label="Open menu"
             >
               <Menu className="h-5 w-5" />
@@ -164,7 +164,7 @@ export function Navbar() {
               </div>
               <button
                 onClick={() => setOpen(false)}
-                className="flex h-10 w-10 items-center justify-center rounded-xl glass edge-light"
+                className="flex h-11 w-11 items-center justify-center rounded-xl glass edge-light"
                 aria-label="Close menu"
               >
                 <X className="h-5 w-5" />

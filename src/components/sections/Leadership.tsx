@@ -128,7 +128,7 @@ export function Leadership() {
               <Reveal key={role.id} variant="fade" delay={i * 0.06} className="h-full">
                 <PremiumGlassBanner
                   as="article"
-                  className="h-full transition-transform duration-500 ease-premium hover:-translate-y-1"
+                  className="h-full overflow-hidden transition-transform duration-500 ease-premium hover:-translate-y-1"
                   surfaceClassName="h-full p-6"
                 >
                   <span
@@ -256,7 +256,7 @@ export function Leadership() {
                   type="button"
                   onClick={close}
                   aria-label="Close gallery"
-                  className="absolute -top-3 right-0 flex h-10 w-10 translate-y-[-100%] items-center justify-center rounded-full glass edge-light text-pearl sm:-right-3"
+                  className="absolute -top-3 right-0 flex h-11 w-11 translate-y-[-100%] items-center justify-center rounded-full glass edge-light text-pearl sm:-right-3"
                 >
                   <X className="h-5 w-5" aria-hidden />
                 </button>

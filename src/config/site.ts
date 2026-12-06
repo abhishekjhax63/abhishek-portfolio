@@ -292,8 +292,8 @@ export const projects: Project[] = [
     ],
     tech: ['Web Platform', 'Image Processing', 'Document Tools', 'Responsive UI'],
     gallery: [
-      '/project-visuals/formshala/home-desktop.png',
-      '/project-visuals/formshala/home-mobile.png',
+      '/project-visuals/formshala/home-desktop.webp',
+      '/project-visuals/formshala/home-mobile.webp',
     ],
     accent: 'gold',
     links: [
@@ -334,8 +334,8 @@ export const projects: Project[] = [
     ],
     tech: ['React', 'TypeScript', 'Responsive UI', 'Community Platform'],
     gallery: [
-      '/project-visuals/aws-community/home-desktop.png',
-      '/project-visuals/aws-community/home-mobile.png',
+      '/project-visuals/aws-community/home-desktop.webp',
+      '/project-visuals/aws-community/home-mobile.webp',
     ],
     accent: 'ice',
     links: [

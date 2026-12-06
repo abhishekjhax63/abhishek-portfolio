@@ -334,7 +334,8 @@
     pointer-events: none;
   }
 
-  .premium-banner-shell[data-revealed='true']::before {
+  /* Only sweep the metallic edge while the plate is actually on screen. */
+  .premium-banner-shell[data-active='true']::before {
     animation: identity-edge-sweep 6s ease-in-out infinite;
   }
 
@@ -370,7 +371,8 @@
     pointer-events: none;
   }
 
-  .premium-banner-sheen[data-revealed='true']::after {
+  /* Glass reflection sweep only runs for in-viewport plates. */
+  .premium-banner-sheen[data-active='true']::after {
     animation: banner-sheen 7s ease-in-out infinite;
   }
 
@@ -556,7 +558,9 @@
 
   .cine-beam {
     position: absolute;
-    top: -20%;
+    /* viewport-anchored (not %) so a webfont-swap reflow of the hero can never
+       shift the decorative beam — keeps CLS at zero without changing the look */
+    top: -24vh;
     width: 22vw;
     height: 150vh;
     pointer-events: none;
@@ -860,3 +864,39 @@
     background-position: -120% 0;
   }
 }
+
+/* ============================================================
+   PERFORMANCE PROFILE
+   ------------------------------------------------------------
+   `html[data-perf="lite"]` is set for mobile / low-core devices.
+   Expensive backdrop blurs and continuous paint-bound sweeps are
+   eased down — the design stays premium, the frames stay smooth.
+   Unlayered rules win over @layer components, so no !important.
+   ============================================================ */
+html[data-perf='lite'] .glass,
+html[data-perf='lite'] .glass-strong,
+html[data-perf='lite'] .premium-banner-surface,
+html[data-perf='lite'] .identity-card-surface {
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+}
+
+/* Pause continuous paint-bound sweeps on low-powered devices. */
+html[data-perf='lite'] .premium-banner-shell[data-active='true']::before,
+html[data-perf='lite'] .premium-banner-sheen[data-active='true']::after,
+html[data-perf='lite'] .identity-card-shell[data-revealed='true']::before {
+  animation: none;
+}
+
+html[data-perf='lite'] .identity-card-rim {
+  filter: blur(2px);
+  opacity: 0.45;
+}
+
+/* Small screens: trim the largest, most paint-heavy decorative blooms. */
+@media (max-width: 767px) {
+  html[data-perf='lite'] .cine-beam {
+    display: none;
+  }
+}
+

@@ -81,7 +81,7 @@ export function LinkedInShowcase() {
                         target="_blank"
                         rel="noopener noreferrer"
                         aria-label="Open Abhishek Kumar's LinkedIn profile"
-                        className="mb-2 flex h-10 w-10 items-center justify-center rounded-full border border-[#0a66c2]/20 bg-white text-[#0a66c2] transition-colors hover:bg-[#e8f2fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a66c2]"
+                        className="mb-2 flex h-11 w-11 items-center justify-center rounded-full border border-[#0a66c2]/20 bg-white text-[#0a66c2] transition-colors hover:bg-[#e8f2fc] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#0a66c2]"
                       >
                         <ArrowUpRight className="h-5 w-5" />
                       </a>

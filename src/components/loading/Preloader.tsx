@@ -1,79 +1,29 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
-import { useFrame } from '@react-three/fiber'
-import * as THREE from 'three'
+import { Suspense, lazy, useEffect, useRef, useState } from 'react'
 import { motion } from 'motion/react'
-import { Monogram } from '../three/Monogram'
-import { SceneCanvas } from '../three/SceneCanvas'
-import { StudioEnvironment } from '../three/StudioEnvironment'
+import { isLiteProfile } from '../../lib/useDeviceInfo'
 import { pad } from '../../lib/utils'
 
 const PHASES = ['Building Beyond Boundaries.', 'Curiosity. Creativity. Code.', 'Welcome to my world.']
 
-/* particles that converge toward the monogram centre */
-function ConvergingParticles({ progress }: { progress: number }) {
-  const ref = useRef<THREE.Points>(null)
-  const count = 900
-  const { start, targets } = useMemo(() => {
-    const start = new Float32Array(count * 3)
-    const targets = new Float32Array(count * 3)
-    for (let i = 0; i < count; i++) {
-      const r = 9 + Math.random() * 12
-      start[i * 3] = (Math.random() - 0.5) * 2 * r
-      start[i * 3 + 1] = (Math.random() - 0.5) * 2 * r
-      start[i * 3 + 2] = (Math.random() - 0.5) * 2 * r
-      // converge to a tight knot around origin (monogram silhouette)
-      targets[i * 3] = (Math.random() - 0.5) * 1.6
-      targets[i * 3 + 1] = (Math.random() - 0.5) * 1.6
-      targets[i * 3 + 2] = (Math.random() - 0.5) * 0.4
-    }
-    return { start, targets }
-  }, [])
-
-  const posRef = useRef<Float32Array>(start.slice())
-
-  useFrame(() => {
-    const p = ref.current
-    if (!p) return
-    const arr = posRef.current
-    const t = Math.min(1, progress)
-    for (let i = 0; i < count; i++) {
-      const i3 = i * 3
-      arr[i3] = start[i3] + (targets[i3] - start[i3]) * t
-      arr[i3 + 1] = start[i3 + 1] + (targets[i3 + 1] - start[i3 + 1]) * t
-      arr[i3 + 2] = start[i3 + 2] + (targets[i3 + 2] - start[i3 + 2]) * t
-    }
-    const attr = p.geometry.getAttribute('position') as THREE.BufferAttribute
-    attr.needsUpdate = true
-  })
-
-  return (
-    <points ref={ref}>
-      <bufferGeometry>
-        <bufferAttribute attach="attributes-position" args={[posRef.current, 3]} />
-      </bufferGeometry>
-      <pointsMaterial
-        size={0.03}
-        sizeAttenuation
-        color="#c7cdd4"
-        transparent
-        opacity={0.8}
-        depthWrite={false}
-        blending={THREE.AdditiveBlending}
-      />
-    </points>
-  )
-}
+/* The 3D monogram stage pulls in the whole three.js stack (~1 MB). It is
+   code-split and only requested on capable devices so the intro never blocks
+   low-powered phones/tablets. */
+const PreloaderStage = lazy(() =>
+  import('../three/PreloaderStage').then((m) => ({ default: m.PreloaderStage })),
+)
 
 export function Preloader({ onComplete }: { onComplete: () => void }) {
   const [progress, setProgress] = useState(0) // 0..1
   const [exiting, setExiting] = useState(false)
   const [phase, setPhase] = useState(0)
+  // Read once: the pre-paint profile marks low-powered devices as "lite".
+  const [lite] = useState(isLiteProfile)
   const done = useRef(false)
 
-  // Keep the full intro under two seconds, including its exit transition.
+  // Keep the full intro brief so hero content is not held back for long.
   useEffect(() => {
     const start = performance.now()
-    const duration = 1200
+    const duration = 900
     let raf = 0
     const tick = (now: number) => {
       const t = Math.min(1, (now - start) / duration)
@@ -87,7 +37,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
       } else if (!done.current) {
         done.current = true
         setExiting(true)
-        setTimeout(onComplete, 450)
+        setTimeout(onComplete, 380)
       }
     }
     raf = requestAnimationFrame(tick)
@@ -111,23 +61,15 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
       animate={exiting ? { y: '-100%' } : { y: 0 }}
       transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1] }}
     >
-      {/* 3D monogram stage */}
+      {/* 3D monogram stage (code-split; CSS fallback on low-powered devices) */}
       <div className="absolute inset-0">
-        <SceneCanvas
-          camera={{ position: [0, 0, 6.5], fov: 38 }}
-          pauseOffscreen={false}
-          fallback={
-            <div className="flex h-full w-full items-center justify-center bg-obsidian">
-              <MonogramMarkFallback />
-            </div>
-          }
-        >
-          <color attach="background" args={['#08090B']} />
-          <StudioEnvironment intensity={1.1} />
-          <ambientLight intensity={0.4} />
-          <ConvergingParticles progress={progress} />
-          <Monogram progress={Math.min(1, progress * 1.15)} sweep float={false} />
-        </SceneCanvas>
+        {lite ? (
+          <MonogramStageFallback />
+        ) : (
+          <Suspense fallback={<MonogramStageFallback />}>
+            <PreloaderStage progress={progress} />
+          </Suspense>
+        )}
       </div>
 
       {/* radial vignette */}
@@ -181,7 +123,7 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
       {/* skip */}
       <button
         onClick={skip}
-        className="absolute right-6 top-6 rounded-full border border-white/15 px-5 py-2 text-[10px] font-medium uppercase tracking-[0.28em] text-platinum/70 transition hover:border-white/40 hover:text-pearl sm:right-10 sm:top-10"
+        className="absolute right-6 top-6 inline-flex min-h-11 items-center rounded-full border border-white/15 px-5 text-[10px] font-medium uppercase tracking-[0.28em] text-platinum/70 transition hover:border-white/40 hover:text-pearl sm:right-10 sm:top-10"
       >
         Skip Intro
       </button>
@@ -189,8 +131,12 @@ export function Preloader({ onComplete }: { onComplete: () => void }) {
   )
 }
 
-function MonogramMarkFallback() {
+/** Designed, dependency-free stand-in for the 3D stage (lite devices + the
+ *  brief Suspense window while the WebGL chunk streams in). */
+function MonogramStageFallback() {
   return (
-    <span className="metal-text font-display text-6xl font-bold tracking-tightest">AJ</span>
+    <div className="flex h-full w-full items-center justify-center bg-obsidian">
+      <span className="metal-text font-display text-6xl font-bold tracking-tightest">AJ</span>
+    </div>
   )
 }

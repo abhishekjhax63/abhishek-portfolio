@@ -184,7 +184,7 @@ export function AbilityCard() {
             type="button"
             onClick={toggleFlip}
             aria-label="Flip card"
-            className="mt-5 inline-flex items-center gap-2.5 rounded-full glass edge-light px-6 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-pearl transition-transform duration-300 ease-premium hover:scale-[1.03] active:scale-95"
+            className="mt-5 inline-flex min-h-11 items-center gap-2.5 rounded-full glass edge-light px-6 py-3 font-display text-[11px] font-semibold uppercase tracking-[0.2em] text-pearl transition-transform duration-300 ease-premium hover:scale-[1.03] active:scale-95"
           >
             <RotateCw className="h-4 w-4" aria-hidden />
             Flip card

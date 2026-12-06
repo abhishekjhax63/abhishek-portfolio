@@ -2,6 +2,16 @@ import { useEffect, useState } from 'react'
 
 export type DeviceTier = 'high' | 'low' | 'mobile'
 
+/**
+ * Synchronous read of the pre-paint performance profile written by the inline
+ * script in index.html (mobile UA, ≤4 cores or ≤4 GB memory ⇒ "lite").
+ * Safe to call during the very first render, so heavy WebGL chunks can be
+ * skipped before they are ever requested.
+ */
+export function isLiteProfile(): boolean {
+  return typeof document !== 'undefined' && document.documentElement.dataset.perf === 'lite'
+}
+
 interface DeviceInfo {
   tier: DeviceTier
   reducedMotion: boolean

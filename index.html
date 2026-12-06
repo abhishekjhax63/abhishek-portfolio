@@ -1,11 +1,27 @@
 <!doctype html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#08090B" />
     <link rel="icon" type="image/jpeg" href="/abhishek-jha.jpg" />
     <link rel="apple-touch-icon" href="/abhishek-jha.jpg" />
+
+    <script>
+      /* Applied before first paint: trims expensive blur/sweep effects on
+         mobile + low-core devices so scrolling stays smooth. */
+      (function () {
+        try {
+          var cores = navigator.hardwareConcurrency || 4
+          var mem = navigator.deviceMemory || 8
+          var mobile = /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent)
+          var lite = mobile || cores <= 4 || mem <= 4
+          document.documentElement.dataset.perf = lite ? 'lite' : 'full'
+        } catch (e) {
+          document.documentElement.dataset.perf = 'full'
+        }
+      })()
+    </script>
 
     <title>Abhishek Jha | Developer, UI/UX Designer &amp; Product Builder</title>
     <meta
@@ -48,18 +64,47 @@
       href="https://fonts.gstatic.com/s/bodonimoda/v28/aFTB7PxzY382XsXX63LUYJSPUqb0qojSAq1rZLnza9xSXgOXEFZ8.woff2"
       crossorigin
     />
+    <!-- Hero-critical fonts preloaded on larger screens only (where the hero
+         grid is centre-aligned, so a late font swap could nudge the profile
+         card). Mobile keeps the lighter network profile. -->
     <link
-      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      media="(min-width: 1024px)"
+      href="https://fonts.gstatic.com/s/sora/v17/xMQbuFFYT72XzQUpDqW1KX4.woff2"
+      crossorigin
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Allura&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      media="(min-width: 1024px)"
+      href="https://fonts.gstatic.com/s/inter/v20/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7W0Q5nw.woff2"
+      crossorigin
     />
     <link
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      as="font"
+      type="font/woff2"
+      media="(min-width: 1024px)"
+      href="https://fonts.gstatic.com/s/cormorantgaramond/v21/co3ZmX5slCNuHLi8bLeY9MK7whWMhyjYrEtImSqn7B6D.woff2"
+      crossorigin
     />
+    <!-- Font stylesheet loaded without blocking first paint. The families all
+         use display=swap, so fallback text paints instantly and swaps in. -->
+    <link
+      rel="preload"
+      as="style"
+      href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Allura&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap"
+      onload="this.onload=null;this.rel='stylesheet'"
+    />
+    <noscript>
+      <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Sora:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Allura&family=Bodoni+Moda:ital,opsz,wght@1,6..96,500;1,6..96,600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400;1,500;1,600&family=Playfair+Display:ital,wght@0,500;1,500;1,600&display=swap"
+      />
+    </noscript>
 
     <script type="application/ld+json">
       {
