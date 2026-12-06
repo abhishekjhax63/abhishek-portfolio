@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { cn } from '../../lib/utils'
 import { Reveal } from './Reveal'
 
@@ -19,6 +20,8 @@ export function SectionHeading({
   align = 'left',
   className,
 }: SectionHeadingProps) {
+  const reduced = useReducedMotion()
+
   return (
     <div
       className={cn(
@@ -27,6 +30,20 @@ export function SectionHeading({
         className,
       )}
     >
+      {/* architectural light reveal — a thin illuminated rail draws the section
+          structure in as it enters the viewport (scroll-driven, never cursor) */}
+      <motion.span
+        aria-hidden
+        className={cn('block h-px w-40 origin-left', align === 'center' && 'origin-center')}
+        style={{
+          background:
+            'linear-gradient(90deg, rgba(119,191,255,0.9), rgba(255,255,255,0.32) 46%, rgba(255,255,255,0))',
+        }}
+        initial={reduced ? false : { scaleX: 0, opacity: 0 }}
+        whileInView={reduced ? undefined : { scaleX: 1, opacity: 1 }}
+        viewport={{ once: true, amount: 0.6 }}
+        transition={{ duration: 1.1, ease: [0.22, 1, 0.36, 1] }}
+      />
       {(eyebrow || index) && (
         <div className="flex items-center gap-3 text-[11px] font-medium uppercase tracking-[0.34em] text-platinum/60">
           {index && <span className="text-ice/80">{index}</span>}

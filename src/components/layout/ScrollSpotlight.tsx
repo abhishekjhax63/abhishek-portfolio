@@ -12,16 +12,31 @@ import { useReducedMotion } from 'motion/react'
  * straight to a CSS custom property each frame, so there are no
  * React re-renders and no jumps.
  */
+/** section id → cinematic lighting palette (palettes live in index.css) */
+const LIGHT_BY_ID: Record<string, string> = {
+  top: 'hero',
+  work: 'projects',
+  krishak: 'krishak',
+  skills: 'skills',
+  doors: 'corridor',
+  abilities: 'achievements',
+  contact: 'contact',
+}
+
 export function ScrollSpotlight() {
   const { pathname } = useLocation()
   const reduced = useReducedMotion()
   const layer = useRef<HTMLDivElement>(null)
   const best = useRef<HTMLElement | null>(null)
+  const light = useRef('')
 
   useEffect(() => {
     if (reduced) return
     const sections = Array.from(document.querySelectorAll<HTMLElement>('section[id]'))
     if (!sections.length) return
+
+    document.documentElement.dataset.light = 'ambient'
+    light.current = ''
 
     const ratios = new Map<Element, number>()
     let raf = 0
@@ -30,12 +45,29 @@ export function ScrollSpotlight() {
       raf = 0
       const el = best.current
       const node = layer.current
-      if (!el || !node) return
-      const rect = el.getBoundingClientRect()
-      const center = rect.top + rect.height / 2
-      const vh = (center / window.innerHeight) * 100
-      const clamped = Math.min(88, Math.max(12, vh))
-      node.style.setProperty('--spot-y', `${clamped}vh`)
+
+      // spotlight follows the active section's centre
+      if (el && node) {
+        const rect = el.getBoundingClientRect()
+        const center = rect.top + rect.height / 2
+        const vh = (center / window.innerHeight) * 100
+        const clamped = Math.min(88, Math.max(12, vh))
+        node.style.setProperty('--spot-y', `${clamped}vh`)
+      }
+
+      // section-driven lighting palette — the last section whose top edge has
+      // crossed the reading line is active (naturally handles nested sections)
+      const line = window.innerHeight * 0.44
+      let current: HTMLElement | null = null
+      for (const s of sections) {
+        if (s.getBoundingClientRect().top <= line) current = s
+        else break
+      }
+      const id = current?.id ?? ''
+      if (id !== light.current) {
+        light.current = id
+        document.documentElement.dataset.light = LIGHT_BY_ID[id] ?? 'ambient'
+      }
     }
 
     const schedule = () => {

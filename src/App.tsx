@@ -5,6 +5,7 @@ import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { ScrollProgress } from './components/layout/ScrollProgress'
 import { ScrollSpotlight } from './components/layout/ScrollSpotlight'
+import { AmbientLighting } from './components/layout/AmbientLighting'
 import { PageTransition } from './components/layout/PageTransition'
 import { Preloader } from './components/loading/Preloader'
 import { useLenis, scrollToTop } from './lib/useLenis'
@@ -78,6 +79,7 @@ export default function App() {
           <AmbientBackground />
         </Suspense>
       )}
+      <AmbientLighting />
       <ScrollSpotlight />
       <ScrollProgress />
 

@@ -1,5 +1,5 @@
-import type { CSSProperties } from 'react'
-import { motion, useReducedMotion } from 'motion/react'
+import { useRef, type CSSProperties } from 'react'
+import { motion, useMotionTemplate, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowDown, MapPin } from 'lucide-react'
 import { Button3D } from '../ui/Button3D'
 import { SmartImage } from '../ui/SmartImage'
@@ -10,10 +10,25 @@ import { scrollToSection } from '../../lib/useLenis'
 /** "I imagine. I design. I build." — revealed as three beats. */
 const ROLODEX = ['I imagine.', 'I design.', 'I build.']
 
+/** "Abhishek." split into glyphs for the sculpted liquid-glass name. */
+const NAME_CHARS = Array.from(site.heroNameLine)
+
 export function Hero({ introReady = true }: { introReady?: boolean }) {
+  const sectionRef = useRef<HTMLDivElement>(null)
   const reduced = useReducedMotion()
   const revealed = introReady
   const revealAttr = revealed ? 'true' : 'false'
+
+  // scroll gently tilts and relights the glass sculpture — never cursor driven
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  })
+  const nameRotate = useTransform(scrollYProgress, [0, 1], [0, 7])
+  const nameLift = useTransform(scrollYProgress, [0, 1], [0, 22])
+  const nameLight = useTransform(scrollYProgress, [0, 1], [1, 0.84])
+  const nameFilter = useMotionTemplate`brightness(${nameLight})`
+
   const profileLinks = site.socials.filter(
     (social) => (social.id === 'linkedin' || social.id === 'github') && social.url,
   )
@@ -25,7 +40,23 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
   })
 
   return (
-    <section id="top" className="relative min-h-[100svh] w-full overflow-hidden">
+    <section id="top" ref={sectionRef} className="relative min-h-[100svh] w-full overflow-hidden">
+      {/* SVG goo filter — molten-glass formation for the name */}
+      <svg aria-hidden className="pointer-events-none absolute h-0 w-0">
+        <defs>
+          <filter id="lq-goo" colorInterpolationFilters="sRGB">
+            <feGaussianBlur in="SourceGraphic" stdDeviation="7" result="lq-blur" />
+            <feColorMatrix
+              in="lq-blur"
+              type="matrix"
+              values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 19 -8"
+              result="lq-goo"
+            />
+            <feBlend in="SourceGraphic" in2="lq-goo" />
+          </filter>
+        </defs>
+      </svg>
+
       {/* cinematic studio stage — scroll & viewport driven, never cursor driven */}
       <div className="cine-stage" aria-hidden>
         <div className="cine-spot" style={{ '--spot-y': '42vh' } as CSSProperties} />
@@ -65,19 +96,46 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
               {site.heroGreeting}
             </motion.div>
 
-            {/* artistic 3D name — mask reveal + chrome sweep + float */}
-            <div className="hero-name-reveal -mx-2 overflow-hidden px-2 pb-2 pt-2">
+            {/* artistic 3D liquid-glass name — molten formation + refraction + chrome sweep */}
+            <div className="hero-name-reveal relative" style={{ perspective: '1500px' }}>
               <motion.div
-                initial={{ y: '112%' }}
-                animate={revealed ? { y: '0%' } : { y: '112%' }}
-                transition={{ duration: 1.05, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+                style={
+                  reduced
+                    ? undefined
+                    : { rotateX: nameRotate, y: nameLift, filter: nameFilter }
+                }
+                className="origin-left [transform-style:preserve-3d]"
               >
                 <span className="hero-name-wrap inline-block" data-revealed={revealAttr}>
                   <h1
                     className="hero-name text-[clamp(2.9rem,12vw,9rem)]"
-                    data-text={site.heroNameLine}
+                    aria-label={site.heroNameLine}
                   >
-                    {site.heroNameLine}
+                    <span className="lq-word" aria-hidden data-revealed={revealAttr}>
+                      <span className="lq-molten">
+                        {NAME_CHARS.map((ch, i) => (
+                          <span
+                            key={`lq-m-${i}`}
+                            className="lq-letter"
+                            style={{ '--lq-i': i } as CSSProperties}
+                          >
+                            {ch}
+                          </span>
+                        ))}
+                      </span>
+                      <span className="lq-glass">
+                        {NAME_CHARS.map((ch, i) => (
+                          <span
+                            key={`lq-g-${i}`}
+                            className="lq-letter"
+                            data-ch={ch}
+                            style={{ '--lq-i': i } as CSSProperties}
+                          >
+                            {ch}
+                          </span>
+                        ))}
+                      </span>
+                    </span>
                   </h1>
                   <span
                     aria-hidden

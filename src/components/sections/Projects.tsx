@@ -1,13 +1,14 @@
 import { useRef } from 'react'
 import { Link } from 'react-router-dom'
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
-import { Check, FlaskConical, Layers } from 'lucide-react'
+import { ArrowRight, Check, FlaskConical } from 'lucide-react'
 import { Button3D } from '../ui/Button3D'
 import { DeviceFrame } from '../ui/DeviceFrame'
 import { PremiumGlassBanner } from '../ui/PremiumGlassBanner'
 import { SectionHeading } from '../ui/SectionHeading'
 import { Reveal } from '../ui/Reveal'
 import { StatusPill } from '../ui/StatusPill'
+import { KrishakShowcase } from './KrishakShowcase'
 import { projects, labProjects, has, type Project } from '../../config/site'
 import { cn } from '../../lib/utils'
 
@@ -273,6 +274,76 @@ function ProjectBlock({ project, index }: { project: Project; index: number }) {
   )
 }
 
+/* ---------------- innovation lab — conceptual visuals ---------------- */
+type Accent = 'ice' | 'gold' | 'platinum'
+
+/** Abstract, category-specific concept artwork. Never a fabricated screenshot. */
+function LabMotif({ id, accent }: { id: string; accent: Accent }) {
+  const stroke = accent === 'gold' ? '#CBB58B' : accent === 'platinum' ? '#C7CDD4' : '#77BFFF'
+  const line = { fill: 'none', stroke, strokeWidth: 1.1, strokeLinejoin: 'round', strokeLinecap: 'round' } as const
+  return (
+    <div className="relative aspect-[16/10] w-full overflow-hidden rounded-xl border border-white/[0.08] bg-[radial-gradient(120%_120%_at_50%_0%,#131820,#080a0e)]">
+      <span className="absolute right-2.5 top-2.5 z-10 rounded-full border border-white/10 bg-black/50 px-2 py-0.5 font-mono text-[7px] uppercase tracking-[0.2em] text-platinum/55">
+        Concept visual
+      </span>
+      <div
+        aria-hidden
+        className="absolute inset-0 opacity-40 [background:linear-gradient(0deg,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.06)_1px,transparent_1px)] [background-size:24px_24px]"
+      />
+      <svg viewBox="0 0 240 150" className="absolute inset-0 h-full w-full" aria-hidden>
+        {id === 'sentinelx' && (
+          <>
+            <circle cx="120" cy="78" r="40" {...line} opacity="0.35" />
+            <circle cx="120" cy="78" r="26" {...line} opacity="0.6" />
+            <path d="M120 50 L148 61 V82 C148 100 135 111 120 116 C105 111 92 100 92 82 V61 Z" {...line} />
+            <circle cx="120" cy="78" r="4" fill={stroke} />
+            <path d="M120 84 v12" {...line} />
+          </>
+        )}
+        {id === 'visioncount' && (
+          <>
+            <rect x="28" y="40" width="52" height="64" rx="5" {...line} />
+            <rect x="96" y="50" width="46" height="54" rx="5" {...line} opacity="0.72" />
+            <rect x="158" y="42" width="54" height="62" rx="5" {...line} />
+            <path d="M20 118 H220" stroke={stroke} strokeWidth="1" opacity="0.5" />
+            <circle cx="54" cy="62" r="6" {...line} opacity="0.8" />
+            <circle cx="119" cy="72" r="6" {...line} opacity="0.6" />
+            <circle cx="185" cy="64" r="6" {...line} opacity="0.8" />
+          </>
+        )}
+        {id === 'life-guard' && (
+          <>
+            <path d="M18 82 h34 l10 -22 l14 44 l12 -30 l10 16 h96" {...line} />
+            <path
+              d="M186 42 c-9 -11 -28 -6 -28 9 c0 13 28 31 28 31 s28 -18 28 -31 c0 -15 -19 -20 -28 -9 z"
+              {...line}
+              opacity="0.9"
+            />
+          </>
+        )}
+        {id === 'e-purohit' && (
+          <>
+            <path d="M82 88 h76 c-5 20 -20 30 -38 30 s-33 -10 -38 -30 z" {...line} />
+            <path d="M120 58 c-9 11 -9 20 0 27 c9 -7 9 -16 0 -27 z" fill={stroke} opacity="0.85" />
+            <circle cx="120" cy="48" r="6" {...line} opacity="0.8" />
+            <rect x="150" y="34" width="66" height="52" rx="6" {...line} opacity="0.5" />
+            <path d="M162 50 h42 M162 62 h30" stroke={stroke} strokeWidth="1" opacity="0.4" />
+          </>
+        )}
+        {id === 'clipora' && (
+          <>
+            <rect x="34" y="40" width="72" height="56" rx="7" {...line} />
+            <path d="M60 58 l22 14 -22 14 z" fill={stroke} opacity="0.85" />
+            <rect x="120" y="48" width="86" height="8" rx="4" fill={stroke} opacity="0.5" />
+            <rect x="120" y="66" width="62" height="8" rx="4" fill={stroke} opacity="0.32" />
+            <path d="M116 104 l18 -18 l14 9 l20 -22 l20 14" {...line} opacity="0.9" />
+          </>
+        )}
+      </svg>
+    </div>
+  )
+}
+
 /* ---------------- innovation lab ---------------- */
 function LabCard({ project, i }: { project: Project; i: number }) {
   return (
@@ -285,21 +356,21 @@ function LabCard({ project, i }: { project: Project; i: number }) {
       >
         <Link
           to={`/work/${project.id}`}
-          className="group flex h-full flex-col justify-between p-6 transition-transform duration-500 hover:-translate-y-1"
+          className="group flex h-full flex-col p-5 transition-transform duration-500 hover:-translate-y-1 sm:p-6"
         >
-          <div className="flex items-start justify-between">
-            <span className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/10 bg-white/[0.03] text-ice">
-              <Layers className="h-5 w-5" />
-            </span>
+          <LabMotif id={project.id} accent={project.accent} />
+          <div className="mt-5 flex items-start justify-between gap-3">
+            <h4 className="font-display text-xl font-semibold text-pearl">{project.title}</h4>
             <StatusPill status={project.status} />
           </div>
-          <div className="mt-10">
-            <h4 className="font-display text-xl font-semibold text-pearl">{project.title}</h4>
-            <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-platinum/45">
-              {project.category}
-            </div>
-            <p className="mt-3 text-sm leading-relaxed text-platinum/60">{project.summary}</p>
+          <div className="mt-1 font-mono text-[10px] uppercase tracking-[0.22em] text-platinum/45">
+            {project.category}
           </div>
+          <p className="mt-3 flex-1 text-sm leading-relaxed text-platinum/60">{project.summary}</p>
+          <span className="mt-5 inline-flex items-center gap-1.5 font-mono text-[10px] uppercase tracking-[0.22em] text-platinum/70 transition-colors group-hover:text-pearl">
+            Explore concept
+            <ArrowRight className="h-3.5 w-3.5 transition-transform duration-500 group-hover:translate-x-1" />
+          </span>
         </Link>
       </PremiumGlassBanner>
     </Reveal>
@@ -318,13 +389,17 @@ export function Projects() {
         />
 
         <div className="mt-20 space-y-28 sm:space-y-36">
-          {projects.map((project, i) => (
-            <ProjectBlock key={project.id} project={project} index={i} />
-          ))}
+          {projects.map((project, i) =>
+            project.id === 'krishak' ? (
+              <KrishakShowcase key={project.id} />
+            ) : (
+              <ProjectBlock key={project.id} project={project} index={i} />
+            ),
+          )}
         </div>
 
         {/* innovation lab */}
-        <div id="lab" className="mt-36">
+        <div id="lab" className="mt-36 scroll-mt-28">
           <SectionHeading
             index="13"
             eyebrow="The Innovation Lab"

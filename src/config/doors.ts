@@ -22,7 +22,7 @@ export const doors: Door[] = [
   {
     id: 'development',
     number: '01',
-    title: 'Development',
+    title: 'Web Development',
     tagline: 'Brushed Titanium',
     description:
       'Building fast, resilient web products from the ground up — component architecture, state, performance and shipping.',

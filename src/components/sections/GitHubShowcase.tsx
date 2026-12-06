@@ -148,7 +148,7 @@ export function GitHubShowcase() {
                 </p>
               )}
             </div>
-            <p className="mt-5 text-[11px] leading-relaxed text-platinum/35">
+            <p className="mt-5 text-[11px] leading-relaxed text-platinum/50">
               Repository names, descriptions and languages are retrieved from GitHub’s public API.
               When the API is unavailable, linked project records from this portfolio are shown instead.
             </p>

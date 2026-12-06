@@ -8,7 +8,7 @@ import { DoorsScene } from './DoorsScene'
  */
 export function DoorsStage({ onSelect }: { onSelect: (id: string) => void }) {
   return (
-    <SceneCanvas camera={{ position: [0, 0.9, 9.5], fov: 42 }}>
+    <SceneCanvas camera={{ position: [0, 1.72, 10.5], fov: 42 }}>
       <DoorsScene onSelect={onSelect} />
     </SceneCanvas>
   )
