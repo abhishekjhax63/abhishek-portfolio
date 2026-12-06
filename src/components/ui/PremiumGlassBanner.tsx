@@ -69,6 +69,7 @@ export function PremiumGlassBanner({
       data-revealed={revealAttr}
       className={cn('premium-banner-surface', sheen && 'premium-banner-sheen', surfaceClassName)}
     >
+      <span aria-hidden data-revealed={revealAttr} className="premium-banner-spot" />
       {children}
     </div>
   )

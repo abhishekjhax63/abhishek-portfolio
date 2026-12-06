@@ -5,7 +5,8 @@ import { scrollToSection } from '../../lib/useLenis'
 
 export function Footer() {
   return (
-    <footer className="relative border-t border-white/[0.08] px-5 pb-10 pt-20 sm:px-8">
+    <footer className="relative px-5 pb-10 pt-20 sm:px-8">
+      <span aria-hidden className="section-rule section-rule-glow absolute inset-x-0 top-0" />
       <div className="mx-auto max-w-8xl">
         <div className="flex flex-col gap-12 lg:flex-row lg:items-start lg:justify-between">
           <div className="max-w-md">

@@ -55,6 +55,13 @@ export function Button3D({
 }: Button3DProps) {
   const inner = (
     <>
+      {/* liquid-glass inner top reflection */}
+      <span
+        aria-hidden
+        className="pointer-events-none absolute inset-x-4 top-0 h-px bg-gradient-to-r from-transparent via-white/55 to-transparent"
+      />
+      {/* animated shining border */}
+      <span aria-hidden className="btn-border-shine" />
       {/* light sweep */}
       <span
         aria-hidden

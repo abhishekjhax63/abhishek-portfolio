@@ -1,5 +1,5 @@
-import { useEffect, useState } from 'react'
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react'
+import type { CSSProperties } from 'react'
+import { motion, useReducedMotion } from 'motion/react'
 import { ArrowDown, MapPin } from 'lucide-react'
 import { Button3D } from '../ui/Button3D'
 import { SmartImage } from '../ui/SmartImage'
@@ -7,53 +7,44 @@ import { SocialIcon } from '../ui/SocialIcon'
 import { site } from '../../config/site'
 import { scrollToSection } from '../../lib/useLenis'
 
-function AnimatedTitle({ introReady }: { introReady: boolean }) {
-  const [i, setI] = useState(0)
-  useEffect(() => {
-    if (!introReady) return
-    const id = setInterval(() => setI((v) => (v + 1) % site.animatedTitles.length), 2400)
-    return () => clearInterval(id)
-  }, [introReady])
-  return (
-    <div className="relative h-6 overflow-hidden">
-      <AnimatePresence mode="wait">
-        <motion.div
-          key={i}
-          initial={{ y: '110%', opacity: 0 }}
-          animate={introReady ? { y: '0%', opacity: 1 } : { y: '110%', opacity: 0 }}
-          exit={{ y: '-110%', opacity: 0 }}
-          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="font-mono text-[11px] uppercase tracking-[0.42em] text-ice/80 sm:text-xs"
-        >
-          {site.animatedTitles[i]}
-        </motion.div>
-      </AnimatePresence>
-    </div>
-  )
-}
+/** "I imagine. I design. I build." — revealed as three beats. */
+const ROLODEX = ['I imagine.', 'I design.', 'I build.']
 
 export function Hero({ introReady = true }: { introReady?: boolean }) {
   const reduced = useReducedMotion()
+  const revealed = introReady
+  const revealAttr = revealed ? 'true' : 'false'
   const profileLinks = site.socials.filter(
     (social) => (social.id === 'linkedin' || social.id === 'github') && social.url,
   )
 
+  const rise = (delay: number) => ({
+    initial: { opacity: 0, y: 18 },
+    animate: revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 },
+    transition: { duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] as const },
+  })
+
   return (
     <section id="top" className="relative min-h-[100svh] w-full overflow-hidden">
+      {/* cinematic studio stage — scroll & viewport driven, never cursor driven */}
+      <div className="cine-stage" aria-hidden>
+        <div className="cine-spot" style={{ '--spot-y': '42vh' } as CSSProperties} />
+        <div className="cine-beam left-[6%]" />
+        <div className="cine-beam right-[10%] hidden scale-x-[-1] lg:block" />
+      </div>
+
       {/* legibility scrims over the persistent 3D background */}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(65%_70%_at_74%_42%,rgba(119,191,255,0.12),transparent_72%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,11,0.86)_0%,rgba(8,9,11,0.6)_46%,rgba(8,9,11,0.26)_100%)]" />
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,9,11,0.12),rgba(8,9,11,0.72))]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(8,9,11,0.88)_0%,rgba(8,9,11,0.62)_46%,rgba(8,9,11,0.24)_100%)]" />
+      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(180deg,rgba(8,9,11,0.12),rgba(8,9,11,0.74))]" />
 
       {/* content */}
       <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-8xl flex-col justify-center px-5 pb-20 pt-28 sm:px-8 sm:pt-32">
-        <div className="grid items-center gap-12 lg:grid-cols-[1.1fr_0.9fr] lg:gap-14">
+        <div className="grid items-center gap-14 lg:grid-cols-[1.08fr_0.92fr] lg:gap-12">
           <div className="min-w-0">
             {/* status */}
             <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
-              transition={{ duration: 0.7, delay: 0.2 }}
+              {...rise(0.2)}
               className="mb-7 inline-flex items-center gap-2.5 rounded-full glass edge-light px-4 py-2"
             >
               <span className="relative flex h-2 w-2">
@@ -65,48 +56,90 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
               </span>
             </motion.div>
 
-            <div className="mb-4 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.32em] text-platinum/55 sm:text-[11px]">
-              <span className="h-px w-7 bg-gold/70" />
-              Hey, I’m Abhishek.
-            </div>
-            <AnimatedTitle introReady={introReady} />
-
-            {/* headline */}
-            <h1 className="mt-4 max-w-4xl font-display font-semibold leading-[0.92] tracking-tightest">
-              {['Building Ideas', 'Into Digital', 'Reality.'].map((line, idx) => (
-                <span key={line} className="block overflow-hidden">
-                  <motion.span
-                    className="metal-text block text-[clamp(2.15rem,6.25vw,5.35rem)]"
-                    initial={{ y: '108%' }}
-                    animate={introReady ? { y: '0%' } : { y: '108%' }}
-                    transition={{ duration: 1, delay: 0.35 + idx * 0.1, ease: [0.22, 1, 0.36, 1] }}
-                  >
-                    {line}
-                  </motion.span>
-                </span>
-              ))}
-            </h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 20 }}
-              animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.8, delay: 1.02 }}
-              className="mt-7 max-w-xl text-pretty text-sm leading-relaxed text-platinum/90 sm:text-base"
+            {/* greeting */}
+            <motion.div
+              {...rise(0.32)}
+              className="mb-4 flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.34em] text-platinum/60 sm:text-[11px]"
             >
-              {site.brandStatement} <span className="text-pearl">{site.primaryHeadline}</span>
+              <span className="h-px w-8 bg-gradient-to-r from-gold/80 to-transparent" />
+              {site.heroGreeting}
+            </motion.div>
+
+            {/* artistic 3D name — mask reveal + chrome sweep + float */}
+            <div className="hero-name-reveal -mx-2 overflow-hidden px-2 pb-2 pt-2">
+              <motion.div
+                initial={{ y: '112%' }}
+                animate={revealed ? { y: '0%' } : { y: '112%' }}
+                transition={{ duration: 1.05, delay: 0.38, ease: [0.22, 1, 0.36, 1] }}
+              >
+                <span className="hero-name-wrap inline-block" data-revealed={revealAttr}>
+                  <h1
+                    className="hero-name text-[clamp(2.9rem,12vw,9rem)]"
+                    data-text={site.heroNameLine}
+                  >
+                    {site.heroNameLine}
+                  </h1>
+                  <span
+                    aria-hidden
+                    className="hero-name-underline mt-4 block w-full"
+                    data-revealed={revealAttr}
+                  />
+                </span>
+              </motion.div>
+            </div>
+
+            {/* I imagine. I design. I build. */}
+            <div className="mt-8 flex flex-wrap items-baseline gap-x-3 gap-y-1 font-cormorant text-[clamp(1.4rem,4.4vw,2.5rem)] italic leading-tight text-pearl/95">
+              {ROLODEX.map((beat, i) => (
+                <motion.span
+                  key={beat}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={revealed ? { opacity: 1, y: 0 } : { opacity: 0, y: 16 }}
+                  transition={{ duration: 0.7, delay: 0.72 + i * 0.12, ease: [0.22, 1, 0.36, 1] }}
+                >
+                  {beat}
+                </motion.span>
+              ))}
+            </div>
+
+            {/* supporting tagline */}
+            <motion.p
+              {...rise(1.02)}
+              className="mt-4 max-w-xl text-pretty text-sm tracking-wide text-platinum/75 sm:text-base"
+            >
+              {site.heroTagline}
             </motion.p>
 
-            <div className="mt-5 inline-flex items-center gap-2 text-xs text-platinum/75">
+            {/* animated professional label */}
+            <motion.div {...rise(1.14)} className="mt-6">
+              <span className="relative inline-flex items-center gap-2.5 rounded-full glass edge-light px-4 py-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-ice shadow-[0_0_12px_2px_rgba(119,191,255,0.85)]" />
+                <span className="relative inline-block font-mono text-[10px] uppercase tracking-[0.24em] text-platinum/85 sm:text-[11px]">
+                  {site.heroLabel}
+                  <span
+                    aria-hidden
+                    className="pointer-events-none absolute inset-0 animate-shimmer bg-metal-sweep bg-[length:220%_100%] bg-clip-text text-transparent"
+                  >
+                    {site.heroLabel}
+                  </span>
+                </span>
+              </span>
+            </motion.div>
+
+            {/* description */}
+            <motion.p
+              {...rise(1.26)}
+              className="mt-7 max-w-xl text-pretty text-sm leading-relaxed text-platinum/85 sm:text-base"
+            >
+              {site.heroDescription}
+            </motion.p>
+
+            <motion.div {...rise(1.34)} className="mt-5 inline-flex items-center gap-2 text-xs text-platinum/75">
               <MapPin className="h-3.5 w-3.5 text-gold" />
               Based in Patna, India
-            </div>
+            </motion.div>
 
-            <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={introReady ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-              transition={{ duration: 0.8, delay: 1.18 }}
-              className="mt-9 flex flex-wrap gap-3"
-            >
+            <motion.div {...rise(1.42)} className="mt-9 flex flex-wrap gap-3">
               <Button3D variant="metal" size="lg" onClick={() => scrollToSection('#work')}>
                 Explore My Work
               </Button3D>
@@ -123,11 +156,11 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
             </motion.div>
           </div>
 
-          {/* floating glass identity card */}
+          {/* premium profile card */}
           <motion.div
             initial={reduced ? false : { opacity: 0, scale: 0.94, y: 34, rotateY: -5 }}
             animate={
-              introReady
+              revealed
                 ? { opacity: 1, scale: 1, y: 0, rotateY: 0 }
                 : { opacity: 0, scale: 0.94, y: 34, rotateY: -5 }
             }
@@ -136,7 +169,7 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
           >
             <div
               className={`relative isolate ${
-                introReady && !reduced ? 'animate-[identity-card-float_6s_ease-in-out_infinite]' : ''
+                revealed && !reduced ? 'animate-[identity-card-float_6s_ease-in-out_infinite]' : ''
               }`}
             >
               <motion.div
@@ -144,11 +177,18 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
                 className="pointer-events-none absolute -inset-8 -z-10 rounded-[48px] blur-3xl"
                 style={{
                   background:
-                    'radial-gradient(190px circle at 50% 35%, rgba(119,191,255,0.2), transparent 72%)',
+                    'radial-gradient(190px circle at 50% 35%, rgba(119,191,255,0.22), transparent 72%)',
                 }}
               />
+              {/* rotating studio rim-light */}
+              {!reduced && (
+                <span
+                  aria-hidden
+                  className="identity-card-rim pointer-events-none absolute -inset-[3px] -z-[1]"
+                />
+              )}
               <div
-                data-revealed={introReady}
+                data-revealed={revealAttr}
                 className="identity-card-shell relative z-10 rounded-[32px] p-[1.5px]"
               >
                 <div className="identity-card-surface relative overflow-hidden rounded-[30px]">
@@ -201,7 +241,10 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
                       </p>
 
                       <div className="mt-4 flex items-center justify-between border-t border-white/10 pt-3">
-                        <span className="font-[Allura] text-3xl leading-none text-platinum drop-shadow-[0_1px_5px_rgba(255,255,255,0.25)]">
+                        <span
+                          data-revealed={revealAttr}
+                          className="signature-draw font-[Allura] text-3xl leading-none text-platinum drop-shadow-[0_1px_5px_rgba(255,255,255,0.25)]"
+                        >
                           Abhishek Jha
                         </span>
                         <div className="flex items-center gap-2">
@@ -232,7 +275,7 @@ export function Hero({ introReady = true }: { introReady?: boolean }) {
           onClick={() => scrollToSection('#about')}
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
-          transition={{ delay: 1.4, duration: 1 }}
+          transition={{ delay: 1.6, duration: 1 }}
           className="mt-14 flex w-fit items-center gap-3 text-[10px] uppercase tracking-[0.3em] text-platinum/50 transition-colors hover:text-pearl"
         >
           <span className="flex h-9 w-9 items-center justify-center rounded-full border border-white/15">

@@ -4,6 +4,7 @@ import { Route, Routes, useLocation } from 'react-router-dom'
 import { Navbar } from './components/layout/Navbar'
 import { Footer } from './components/layout/Footer'
 import { ScrollProgress } from './components/layout/ScrollProgress'
+import { ScrollSpotlight } from './components/layout/ScrollSpotlight'
 import { PageTransition } from './components/layout/PageTransition'
 import { Preloader } from './components/loading/Preloader'
 import { AmbientBackground } from './components/three/AmbientBackground'
@@ -40,6 +41,7 @@ export default function App() {
   return (
     <div className="relative min-h-screen bg-obsidian text-pearl">
       <AmbientBackground />
+      <ScrollSpotlight />
       <ScrollProgress />
 
       {!introDone && <Preloader onComplete={finishIntro} />}

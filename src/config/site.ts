@@ -84,10 +84,17 @@ export const site = {
   location: 'Patna, Bihar, India',
   education: 'B.Tech in Computer Science and Engineering (Core) — First Year, Amity University Patna',
   primaryHeadline: "I don't just build websites. I build digital experiences that solve real problems.",
-  heroHeadline: 'Building Ideas Into Digital Reality.',
   secondaryHeadline: 'Curiosity. Creativity. Code.',
   brandStatement:
     "I'm a Computer Science Engineering student at Amity University Patna, passionate about building technology-driven products that combine creativity, intelligent engineering and meaningful real-world impact.",
+  /** Hero cinematic copy (matches the final creative brief). */
+  heroGreeting: "Hey, I'm",
+  heroNameLine: 'Abhishek.',
+  heroRolodex: 'I imagine. I design. I build.',
+  heroTagline: 'Turning curiosity into meaningful technology.',
+  heroLabel: 'Creative Developer · UI/UX Designer · Product Builder',
+  heroDescription:
+    "I'm a Computer Science Engineering student at Amity University Patna, building digital products at the intersection of creativity, artificial intelligence, cloud computing and thoughtful design. I believe great technology begins with curiosity and becomes meaningful through execution.",
   statusLine: 'Open to collaborations, internships, hackathons & startup projects.',
   identities: [
     'Creative Developer',
